@@ -1,0 +1,77 @@
+---
+/**
+ * "Inside the app": NixUra screens in a full-width row that slides sideways as the visitor scrolls
+ * down (the section pins while it slides, then the page continues). Native scrolling only: wheel,
+ * trackpad, touch and keyboard all work. Without the script or under reduced motion it is a normal
+ * swipeable row.
+ */
+import type { Portfolio } from '../../domain/models';
+import { featuredProject } from '../../domain/usecases';
+import { UI } from '../i18n/ui';
+import { shotSrcset } from '../images';
+
+interface Props { portfolio: Portfolio }
+const { portfolio } = Astro.props;
+const t = UI[portfolio.locale];
+const shots = featuredProject(portfolio).screenshots;
+---
+<div class="shots" data-shots aria-labelledby="shots-title">
+  <div class="sticky">
+    <div class="wrap head"><h3 id="shots-title">{t.screensTitle}</h3></div>
+    <div class="viewport" data-shots-viewport>
+      <ul class="track" data-shots-track>
+        {shots.map((s) => (
+          <li><img src={s.src} srcset={shotSrcset(s.src)} sizes="(max-width: 600px) 70vw, 340px" alt={s.alt} width="600" height="1347" loading="lazy" decoding="async" /></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</div>
+
+<style>
+  .shots { position: relative; margin-top: clamp(24px, 4vw, 48px); }
+  .head { margin-bottom: clamp(16px, 2.5vh, 28px); }
+  h3 { font-size: var(--step-3); }
+
+  /* Phone size: as big as the screen height allows (phones are 2.25x taller than wide). */
+  .track {
+    --w: clamp(210px, min(22vw, calc((100svh - var(--header-h) - 170px) / 2.3)), 360px);
+    list-style: none; margin: 0;
+    display: flex; gap: clamp(16px, 2.2vw, 32px);
+    padding: 6px var(--gutter) 24px;
+    width: max-content;
+  }
+  .track li {
+    flex: none; width: var(--w);
+    padding: 9px; border-radius: 34px;
+    background: linear-gradient(145deg, #3a2a52, #191530);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1), 0 30px 60px -30px rgb(0 0 0 / 0.7);
+    transition: transform 0.3s var(--ease);
+  }
+  .track li:hover { transform: translateY(-6px); }
+  .track img { border-radius: 26px; width: 100%; }
+
+  /* Fallback (no script, reduced motion): a swipeable row. */
+  .viewport { overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--rose) transparent; }
+  .track li { scroll-snap-align: start; }
+
+  /* Pinned mode (set by the script): the section is tall, its inner frame sticks to the screen,
+     and the row is moved sideways with a transform (GPU only). */
+  .shots.is-pinned { height: var(--pin-h, auto); }
+  .shots.is-pinned .sticky {
+    position: sticky; top: 0; height: 100svh; overflow: hidden;
+    display: flex; flex-direction: column; justify-content: center;
+    padding-top: var(--header-h);
+  }
+  .shots.is-pinned .viewport { overflow: visible; scroll-snap-type: none; }
+  .shots.is-pinned .track { transform: translate3d(var(--shift, 0px), 0, 0); will-change: transform; }
+
+  @media (max-width: 600px) {
+    .track { --w: min(68vw, calc((100svh - var(--header-h) - 150px) / 2.3)); }
+  }
+</style>
+
+<script>
+  import { initPinnedGallery } from '../scripts/pinnedGallery';
+  document.querySelectorAll<HTMLElement>('[data-shots]').forEach(initPinnedGallery);
+</script>

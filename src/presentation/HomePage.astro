@@ -13,6 +13,7 @@ import Header from './components/Header.astro';
 import Hero from './components/Hero.astro';
 import Journey from './components/Journey.astro';
 import MoreProjects from './components/MoreProjects.astro';
+import ScreenGallery from './components/ScreenGallery.astro';
 import Skills from './components/Skills.astro';
 import TechStrip from './components/TechStrip.astro';
 
@@ -27,6 +28,7 @@ const portfolio = portfolioRepository.get(locale);
     <TechStrip locale={locale} />
     <About portfolio={portfolio} />
     <FeaturedProject portfolio={portfolio} />
+    <ScreenGallery portfolio={portfolio} />
     <MoreProjects portfolio={portfolio} />
     <AiSection portfolio={portfolio} />
     <Skills portfolio={portfolio} />

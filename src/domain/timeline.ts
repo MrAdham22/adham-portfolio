@@ -13,3 +13,12 @@ export function timelineProgress(listTop: number, listHeight: number, anchorY: n
 export function reachedCount(dotCentersY: number[], anchorY: number): number {
   return dotCentersY.filter((y) => y <= anchorY).length;
 }
+
+/**
+ * Pinned horizontal gallery: how far (0..1) the visitor has scrolled through the pinned stretch.
+ * [top] is the section's top in viewport pixels; [travel] is how many pixels the section stays pinned.
+ */
+export function pinnedProgress(top: number, travel: number): number {
+  if (travel <= 0) return 0;
+  return Math.min(1, Math.max(0, -top / travel));
+}

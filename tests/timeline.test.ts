@@ -18,3 +18,18 @@ describe('timeline progress', () => {
     expect(reachedCount([600, 900], 500)).toBe(0);
   });
 });
+
+import { pinnedProgress } from '../src/domain/timeline';
+
+describe('pinned gallery progress', () => {
+  it('is 0 before the section reaches the top, 1 after the pinned stretch', () => {
+    expect(pinnedProgress(200, 1000)).toBe(0);
+    expect(pinnedProgress(-1500, 1000)).toBe(1);
+  });
+  it('moves in step with the scroll inside the stretch', () => {
+    expect(pinnedProgress(-250, 1000)).toBe(0.25);
+  });
+  it('stays at 0 when nothing overflows', () => {
+    expect(pinnedProgress(-100, 0)).toBe(0);
+  });
+});

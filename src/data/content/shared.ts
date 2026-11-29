@@ -17,7 +17,10 @@ export const SHOTS = {
     shot('build', 'Good habits with streaks and quick logging'),
     shot('coach-chat', 'The AI coach answering in a chat'),
     shot('events', 'Event countdowns with reminders'),
+    shot('quit-detail', 'A quit habit in detail with its recovery timeline'),
     shot('home-ar', 'NixUra home screen in Arabic, right to left'),
+    shot('home-light', 'The home screen in the light theme'),
+    shot('widgets', 'NixUra home-screen widgets on Android'),
   ],
   ar: [
     shot('home-ar', 'الشاشة الرئيسية لتطبيق NixUra بالعربية'),
@@ -26,6 +29,9 @@ export const SHOTS = {
     shot('home', 'الشاشة الرئيسية بالإنجليزية'),
     shot('build', 'العادات الجيدة مع السلاسل والتسجيل السريع'),
     shot('events', 'العد التنازلي للمناسبات مع التذكيرات'),
+    shot('quit-detail', 'تفاصيل عادة إقلاع مع خط زمني للتعافي'),
+    shot('home-light', 'الشاشة الرئيسية في الوضع الفاتح'),
+    shot('widgets', 'ودجات NixUra على شاشة أندرويد الرئيسية'),
   ],
 } as const satisfies Record<string, Screenshot[]>;
 

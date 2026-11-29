@@ -31,7 +31,7 @@ Pill buttons (`.btn-primary` gradient, `.btn-ghost` glass), glass cards (`.card`
 
 - The hero enters once on load (staggered rise). The headline and intro only rise (never start invisible, for LCP). No fade-in on scroll.
 - Hover: buttons lift 2px and press on click, linked cards lift 2px, underlines draw, the NixUra phone fan opens.
-- Scroll: the Journey line fills with scroll and lights each step (text never fades, for readability). This is the only scroll-linked effect.
+- Scroll: the Journey line fills with scroll and lights each step (text never fades, for readability). "Inside the app" pins and slides its row sideways with the scroll (1 px down = 1 px sideways, RTL slides the other way). Those are the only scroll-linked effects.
 - Background: a constellation (owner's choice from four live options, 2026-11-29). Dots in dawn colours, links under 110 px, lines to the cursor under 170 px, a gentle push away within 120 px, slight drift with scroll. Fine pointers only; 60/30 fps; darker colours in light mode.
 - Loops: the hero 3D, the data-flow diagram pulses (4 s), floating tags, the fallback-chain pulse (3 s), the tech strip (pause button). All stop under `prefers-reduced-motion`.
 - 3D: starts on first interaction or ~3.5 s after load, ≤60 fps, stops off screen and in background tabs, pixel ratio ≤1.75 (≤1.5 on small screens), fewer particles on phones.
