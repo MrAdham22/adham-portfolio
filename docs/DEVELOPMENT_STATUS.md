@@ -27,6 +27,10 @@ Desktop after: 100 in all four categories for `/` and `/ar/` (LCP 0.5 s / 0.6 s)
 
 Causes and fixes: the 3D scene built a reflection environment and physical-material shaders in one long task → three lights + standard material, startup split across frames, shaders compiled before the first frame, and the scene now starts on first interaction or ~3.5 s after load (checked: live 1.45 s after a pointer move; live after idle with no input). Headline faded in from opacity 0 → it only rises now. Render-blocking CSS → inlined. 600 px screenshots on phones → 300 px variants via `srcset`. Logo and language link names did not match visible text → fixed. Added `_headers` (CSP, cache), `robots.txt`, `sitemap.xml`, 404 page, CI workflow, typed env, `.nvmrc`, `npm run verify`.
 
+### Constellation background (2026-11-29)
+
+Owner picked option 2 from `demos/cursor-options.html`. Built as `scripts/constellation.ts` (renderer) and `scripts/constellationModel.ts` (math, 6 tests). Lighthouse desktop after: 100/100/100/100, TBT 0 ms. 36 tests pass. **Not yet seen moving in a visible browser by me** (the in-app pane was hidden, which pauses animations by design); the owner checks it in Chrome.
+
 ### Owner feedback round 2 (2026-11-29)
 
 - Particles crossed the phone: the cloud was a rotating 3D shell. Now dots in front of the phone exist only outside a circle larger than the phone, and the cloud spins around the camera axis, so the space in front of the phone stays clear (checked in the browser).

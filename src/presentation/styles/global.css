@@ -309,12 +309,11 @@ a.card:hover, .card.is-link:hover {
 /* While the full-screen menu is open, nothing floats over it. */
 .menu-open .fab { display: none; }
 
-/* ---------- Cursor background (mouse/trackpad only; see scripts/cursor.ts) ---------- */
-.cursor-glow {
-  position: fixed; top: 0; left: 0; z-index: -1; pointer-events: none;
-  width: 560px; height: 560px; margin: -280px 0 0 -280px; border-radius: 50%;
-  background: radial-gradient(circle, rgb(243 159 90 / 0.16), rgb(174 68 90 / 0.08) 40%, transparent 70%);
-  opacity: 0; transition: opacity 0.4s var(--ease); will-change: transform;
+/* ---------- Constellation background (mouse/trackpad only; see scripts/constellation.ts) ---------- */
+/* Fixed behind the content, painted after the ambient glow (same layer, later in the page). */
+.constellation {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  width: 100vw; height: 100vh;
+  opacity: 0; transition: opacity 1.2s var(--ease);
 }
-.cursor-on .cursor-glow { opacity: 1; }
-[data-theme='light'] .cursor-glow { background: radial-gradient(circle, rgb(243 159 90 / 0.22), rgb(232 188 185 / 0.25) 40%, transparent 70%); }
+.constellation.is-on { opacity: 1; }

@@ -13,7 +13,7 @@ Personal portfolio of Adham Elgendy, Android developer (Kotlin, Jetpack Compose,
 | More projects | Autimate (Best Capstone award), E-Commerce KMP, course apps, with GitHub links |
 | AI in my work | Four ways AI is used in Adham's work |
 | Skills, journey, certificates | Grouped skills, a work/education timeline whose line fills as you scroll (steps light up when reached), certificates and awards |
-| Cursor background | Soft dawn glow behind the content that follows the mouse; mouse/trackpad only, off under reduced motion, system cursor kept (the final effect is being chosen from `demos/cursor-options.html`) |
+| Constellation background | Faint dots across the whole page that link up, draw lines to the cursor and drift away from it; mouse/trackpad only, off under reduced motion, starts after first paint, 60 fps while moving and 30 fps at rest, stops in background tabs |
 | Contact | Email (copy button), LinkedIn, GitHub, CV download (phone number removed) |
 | AI assistant | Chat that answers from the portfolio. Uses the Worker when `PUBLIC_ASSISTANT_URL` is set; otherwise (or if the AI is down or over the limit) answers offline from the content |
 | Share preview | Open Graph image `public/og.png` (1200×627) for LinkedIn, WhatsApp, X; JSON-LD `Person` |
