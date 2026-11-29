@@ -18,6 +18,8 @@ export interface ExternalLink {
 export interface Stat {
   value: string;
   label: string;
+  /** Shown in the numbers row under the hero name. */
+  hero?: boolean;
 }
 
 export interface Profile {
@@ -29,6 +31,8 @@ export interface Profile {
   summary: string[];
   photo: { src: string; alt: string };
   stats: Stat[];
+  /** The three highlights floating around the 3D phone. */
+  heroTags: string[];
   links: ExternalLink[];
   languages: string[];
 }

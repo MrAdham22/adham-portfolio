@@ -95,17 +95,27 @@ export async function createHeroScene(stage: HTMLElement): Promise<() => void> {
   const pos = new Float32Array(count * 3);
   const col = new Float32Array(count * 3);
   const c = new Color();
+  // The phone sits inside the cloud and no dot may ever pass over it:
+  //  - dots IN FRONT of the phone (z > CLEAR_Z) only exist outside a circle (CLEAR_R) larger than
+  //    the phone's outline (corners included, with its sway and bob);
+  //  - dots BEHIND it may be anywhere on the shell.
+  // The cloud spins only around the camera axis (z), which keeps that clear zone where it is.
+  const CLEAR_R = 3.05;
+  const CLEAR_Z = -0.45;
   for (let i = 0; i < count; i++) {
-    // Points on a fuzzy sphere shell, denser near the equator band for a "dawn ring".
-    const u = Math.random() * 2 - 1;
-    const theta = Math.random() * Math.PI * 2;
-    const band = Math.random() < 0.45;
-    const y = band ? (Math.random() - 0.5) * 0.5 : u;
-    const r = (band ? 3.3 : 2.9) + (Math.random() - 0.5) * 0.7;
-    const s = Math.sqrt(1 - Math.min(1, y * y));
-    pos[i * 3] = r * s * Math.cos(theta);
-    pos[i * 3 + 1] = r * y * (band ? 1 : 1.05);
-    pos[i * 3 + 2] = r * s * Math.sin(theta);
+    let x = 0, y = 0, z = 0;
+    do {
+      const u = Math.random() * 2 - 1;
+      const theta = Math.random() * Math.PI * 2;
+      const r = 3.05 + Math.random() * 0.9;
+      const sxy = Math.sqrt(1 - u * u);
+      x = r * sxy * Math.cos(theta);
+      y = r * u * 1.08;
+      z = r * sxy * Math.sin(theta);
+    } while (z > CLEAR_Z && Math.hypot(x, y) < CLEAR_R);
+    pos[i * 3] = x;
+    pos[i * 3 + 1] = y;
+    pos[i * 3 + 2] = z;
     c.set(PALETTE[(Math.random() * PALETTE.length) | 0]);
     col.set([c.r, c.g, c.b], i * 3);
   }
@@ -114,7 +124,6 @@ export async function createHeroScene(stage: HTMLElement): Promise<() => void> {
   geo.setAttribute('color', new BufferAttribute(col, 3));
   const dotMat = new PointsMaterial({ size: 0.05, vertexColors: true, transparent: true, opacity: 0.9, depthWrite: false, sizeAttenuation: true });
   const orb = new Points(geo, dotMat);
-  orb.rotation.z = 0.35;
   scene.add(orb);
 
   const applyTheme = () => {
@@ -202,7 +211,7 @@ export async function createHeroScene(stage: HTMLElement): Promise<() => void> {
     phone.rotation.y += (-0.38 + swayY + targetY - phone.rotation.y) * 0.05;
     phone.rotation.x += (-0.08 + swayX + targetX - phone.rotation.x) * 0.05;
     phone.position.y = Math.sin(t * 0.9) * 0.08;
-    orb.rotation.y = t * 0.06;
+    orb.rotation.z = t * 0.05; // camera-axis spin only: keeps the space in front of the phone clear
     renderer.render(scene, camera);
   };
   const run = () => { if (!raf && visible && !document.hidden) { lastFrame = 0; raf = requestAnimationFrame(frame); } };

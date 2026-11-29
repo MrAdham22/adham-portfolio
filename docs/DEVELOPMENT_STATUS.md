@@ -27,6 +27,14 @@ Desktop after: 100 in all four categories for `/` and `/ar/` (LCP 0.5 s / 0.6 s)
 
 Causes and fixes: the 3D scene built a reflection environment and physical-material shaders in one long task → three lights + standard material, startup split across frames, shaders compiled before the first frame, and the scene now starts on first interaction or ~3.5 s after load (checked: live 1.45 s after a pointer move; live after idle with no input). Headline faded in from opacity 0 → it only rises now. Render-blocking CSS → inlined. 600 px screenshots on phones → 300 px variants via `srcset`. Logo and language link names did not match visible text → fixed. Added `_headers` (CSP, cache), `robots.txt`, `sitemap.xml`, 404 page, CI workflow, typed env, `.nvmrc`, `npm run verify`.
 
+### Owner feedback round 2 (2026-11-29)
+
+- Particles crossed the phone: the cloud was a rotating 3D shell. Now dots in front of the phone exist only outside a circle larger than the phone, and the cloud spins around the camera axis, so the space in front of the phone stays clear (checked in the browser).
+- Hero tags are now the owner's picks (content `heroTags`, EN/AR): AI coach + voice notes, 850+ unit tests, Android + iOS one codebase. Moved to the corners so they never cover the phone. The numbers row under the name shows the other stats (`Stat.hero`).
+- Test count: 850 `@Test` functions counted in NixUra `shared/src` on master `fa2158b` (103 files); the site says 850+. Counted, not run. The CV PDF still says 460+ and should be updated.
+- Data diagram reworded in plain language (EN/AR); the return line now ends in an arrowhead at the first box.
+- Cursor ring removed (owner). Glow kept until the owner picks an effect; live options in `demos/cursor-options.html` (not shipped).
+
 ### Owner feedback round (2026-11-29)
 
 - Assistant button covered the footer icons at the bottom: footer bottom padding now clears it (checked: links end at 796 px, button starts at 822 px, 1440×900).

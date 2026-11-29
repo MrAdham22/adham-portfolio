@@ -30,7 +30,7 @@ const t = UI[Astro.props.locale].data;
     </div>
 
     <div class="return" aria-hidden="true"><i></i></div>
-    <p class="flow-note"><Icon name="arrow" class="back" />{t.flow}</p>
+    <p class="flow-note">{t.flow}</p>
     <div class="wire v w4" aria-hidden="true"><i></i></div>
 
     <p class="sync-note"><span class="badge">{t.signedIn}</span>{t.syncNote}</p>
@@ -96,10 +96,14 @@ const t = UI[Astro.props.locale].data;
     border: 2px dashed var(--border-strong); border-top: 0; border-radius: 0 0 14px 14px;
     position: relative; overflow: hidden;
   }
+  /* Arrowhead where the return line meets the first box: the change comes back to the screen. */
+  .return::before {
+    content: ''; position: absolute; top: -1px; inset-inline-start: -7px;
+    border: 6px solid transparent; border-bottom: 8px solid var(--ok); border-top: 0;
+  }
+  .return { border-color: rgb(95 211 154 / 0.5); overflow: visible; }
   .return i { position: absolute; bottom: -2px; height: 2px; width: 24px; inset-inline-end: -24px; background: var(--ok); opacity: 0; }
   .flow-note { display: inline-flex; align-items: center; gap: 6px; font-size: 0.84rem; color: var(--ok); padding-inline-start: 20px; }
-  .flow-note :global(.back) { width: 16px; height: 16px; transform: scaleX(-1); }
-  :global(html[dir='rtl']) .flow-note :global(.back) { transform: none; }
   .sync-note { font-size: 0.84rem; color: var(--ink-2); display: grid; gap: 6px; justify-items: start; padding-inline-end: 16px; }
   .badge { font-size: 0.74rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border-strong); color: var(--accent); }
 
@@ -116,7 +120,7 @@ const t = UI[Astro.props.locale].data;
   /* Each pulse travels in the first ~12% of the 4 s cycle, then waits. */
   @keyframes run { 0% { inset-inline-start: -18px; opacity: 1; } 12% { inset-inline-start: 100%; opacity: 1; } 13%, 100% { opacity: 0; } }
   @keyframes back-h { 0% { inset-inline-start: 100%; opacity: 1; } 12% { inset-inline-start: -18px; opacity: 1; } 13%, 100% { opacity: 0; } }
-  @keyframes back { 0% { inset-inline-end: -24px; opacity: 1; } 20% { inset-inline-end: 100%; opacity: 1; } 21%, 100% { opacity: 0; } }
+  @keyframes back { 0% { inset-inline-end: 0; opacity: 1; } 20% { inset-inline-end: 100%; opacity: 1; } 21%, 100% { opacity: 0; } }
   @keyframes drop { 0% { top: -14px; opacity: 1; } 10% { top: 100%; opacity: 1; } 11%, 100% { opacity: 0; } }
   @keyframes glow { 0% { box-shadow: 0 0 0 0 rgb(243 159 90 / 0.5); } 18%, 100% { box-shadow: 0 0 0 10px rgb(243 159 90 / 0); } }
 

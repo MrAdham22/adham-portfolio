@@ -11,7 +11,8 @@ const { profile, locale } = portfolio;
 const t = UI[locale];
 const [first, ...rest] = profile.name.split(' ');
 const screens = HERO_SCREENS.map((s) => `/img/nixura/${s}.webp`);
-const tags = locale === 'ar' ? ['يعمل بدون إنترنت', 'EN / عربي', 'مدرب ذكي'] : ['Offline-first', 'EN / عربي', 'AI coach'];
+const tags = profile.heroTags;
+const facts = profile.stats.filter((s) => s.hero);
 ---
 <section class="hero" id="top">
   <div class="wrap hero-grid">
@@ -28,7 +29,7 @@ const tags = locale === 'ar' ? ['يعمل بدون إنترنت', 'EN / عربي
         <button class="btn btn-ghost" type="button" data-open-assistant><Icon name="spark" />{t.heroAskAi}</button>
       </div>
       <ul class="facts" aria-label={locale === 'ar' ? 'أرقام سريعة' : 'Quick facts'}>
-        {profile.stats.slice(0, 3).map((s) => (
+        {facts.map((s) => (
           <li><strong>{s.value}</strong><span>{s.label}</span></li>
         ))}
       </ul>
@@ -138,9 +139,10 @@ const tags = locale === 'ar' ? ['يعمل بدون إنترنت', 'EN / عربي
     backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
     box-shadow: var(--shadow);
   }
-  .tag-0 { top: 16%; inset-inline-start: 2%; }
-  .tag-1 { top: 48%; inset-inline-end: 0; }
-  .tag-2 { bottom: 12%; inset-inline-start: 8%; }
+  /* Placed in the corners the tilted phone leaves free, so a tag never covers the phone. */
+  .tag-0 { top: 7%; inset-inline-start: -4%; }
+  .tag-1 { top: 46%; inset-inline-end: -2%; }
+  .tag-2 { bottom: 7%; inset-inline-start: -4%; }
   @media (prefers-reduced-motion: no-preference) {
     .tag { animation: float 6s ease-in-out infinite; }
     .tag-1 { animation-delay: -2s; }
@@ -188,6 +190,8 @@ const tags = locale === 'ar' ? ['يعمل بدون إنترنت', 'EN / عربي
     .cta { display: grid; width: 100%; }
     .cta .btn { width: 100%; }
     .tag { font-size: 0.74rem; padding: 6px 11px; }
+    .tag-0, .tag-2 { inset-inline-start: 0; }
+    .tag-1 { inset-inline-end: 0; }
   }
 </style>
 

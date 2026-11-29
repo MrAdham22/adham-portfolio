@@ -309,30 +309,12 @@ a.card:hover, .card.is-link:hover {
 /* While the full-screen menu is open, nothing floats over it. */
 .menu-open .fab { display: none; }
 
-/* ---------- Cursor follower (mouse/trackpad only; see scripts/cursor.ts) ---------- */
-.cursor-glow, .cursor-ring {
-  position: fixed; top: 0; left: 0; pointer-events: none;
-  opacity: 0; transition: opacity 0.4s var(--ease);
-  will-change: transform;
-}
-.cursor-on .cursor-glow, .cursor-on .cursor-ring { opacity: 1; }
-/* The glow sits behind the content (same layer as the ambient background, painted after it). */
+/* ---------- Cursor background (mouse/trackpad only; see scripts/cursor.ts) ---------- */
 .cursor-glow {
-  z-index: -1;
+  position: fixed; top: 0; left: 0; z-index: -1; pointer-events: none;
   width: 560px; height: 560px; margin: -280px 0 0 -280px; border-radius: 50%;
   background: radial-gradient(circle, rgb(243 159 90 / 0.16), rgb(174 68 90 / 0.08) 40%, transparent 70%);
+  opacity: 0; transition: opacity 0.4s var(--ease); will-change: transform;
 }
+.cursor-on .cursor-glow { opacity: 1; }
 [data-theme='light'] .cursor-glow { background: radial-gradient(circle, rgb(243 159 90 / 0.22), rgb(232 188 185 / 0.25) 40%, transparent 70%); }
-.cursor-ring {
-  z-index: 90;
-  width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%;
-  border: 1.5px solid rgb(243 159 90 / 0.7);
-}
-.cursor-ring::after {
-  content: ''; position: absolute; inset: 0; border-radius: 50%;
-  background: rgb(243 159 90 / 0.12); border: inherit; border-color: transparent;
-  transform: scale(1); transition: transform 0.3s var(--ease), background-color 0.3s;
-}
-.cursor-ring.is-hot::after { transform: scale(1.7); background: rgb(243 159 90 / 0.14); border-color: rgb(243 159 90 / 0.5); }
-.cursor-ring.is-hot { border-color: transparent; }
-.cursor-ring.is-down::after { transform: scale(0.8); }
