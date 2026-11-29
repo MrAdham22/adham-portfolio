@@ -67,6 +67,10 @@ const t = UI[Astro.props.locale].data;
   .n-cloud { grid-area: 3 / 5; }
   .w5 { grid-area: 3 / 6; }
   .n-sync { grid-area: 3 / 7; justify-self: stretch; justify-content: center; }
+  /* The bottom row is as tall as the account note beside it; the boxes sit at its top so the
+     line from Room runs straight into SyncEngine (centred, they left a gap under the line). */
+  .n-cloud, .w5, .n-sync { align-self: start; }
+  .w5 { margin-top: 22px; } /* the wire meets the boxes at their middle */
 
   .node {
     display: inline-flex; align-items: center; gap: 8px;
