@@ -2,7 +2,7 @@
 
 ## Where we are now (2026-11-29)
 
-The site is built and runs locally in English and Arabic, dark and light. Nothing is committed, pushed or deployed yet.
+The site is built and runs locally in English and Arabic, dark and light. Code is on GitHub (public): https://github.com/MrAdham22/adham-portfolio. First CI run passed (tests, type checks, build). Not deployed yet (no Cloudflare Pages project, no Worker).
 
 ### Verified (run in this session)
 
@@ -46,14 +46,14 @@ Checked with real-size headless Chrome screenshots and measurements at 1024×768
 ### Unverified / not done
 
 - **AI Worker not deployed** (needs the owner's OK, a KV namespace and API keys). Until then the assistant answers offline.
-- Not tested on a real phone or in Safari/Firefox. Lighthouse numbers are from a local build, not the live URL. CI workflow written but not run (no GitHub repo yet). `_headers` only take effect on Cloudflare Pages (not checked live).
+- Not tested on a real phone or in Safari/Firefox. Lighthouse numbers are from a local build, not the live URL. `_headers` only take effect on Cloudflare Pages (not checked live).
 - Certificate credential links missing (cards say "Credential on request").
-- No GitHub repository, no Cloudflare Pages project yet.
+- No Cloudflare Pages project yet.
 
 ## Next steps
 
 1. Owner: send certificate credential links or images.
-2. With the owner's OK: create the GitHub repo, push, connect Cloudflare Pages (build `npm run build`, output `dist`, Node 22.23+).
+2. With the owner's OK: connect Cloudflare Pages to the GitHub repo (build `npm run build`, output `dist`, Node 22.23+).
 3. With the owner's OK: deploy the Worker (README), set `PUBLIC_ASSISTANT_URL`, add the Pages URL to `ALLOWED_ORIGINS`.
 4. Run Lighthouse on the live URL; test on the owner's phone.
 5. Add the link to LinkedIn (Contact info website, Featured section, launch post).
