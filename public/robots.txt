@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://adham-elgendy.nixura-notion-worker.workers.dev/sitemap.xml
+Sitemap: https://adham-elgendy.pages.dev/sitemap.xml

@@ -1,5 +1,11 @@
 # Development status
 
+## Moved to adham-elgendy.pages.dev (2026-11-29)
+
+- Owner chose `adham-elgendy.pages.dev` (the workers.dev address carried the account name `nixura-notion-worker`). Current wrangler delegates Pages commands to Workers; the classic Pages project was created once with `wrangler pages project create --force` (only needed that one time), and the site is deployed with `wrangler pages deploy` (`npm run deploy`).
+- Removed the Workers-only setup (`@astrojs/cloudflare`, the Worker `wrangler.jsonc`, `public/.assetsignore`); root `wrangler.jsonc` is now the Pages config. Site address, sitemap, robots and share tags use the pages.dev URL; the AI Worker allows it (the old workers.dev site is still allowed and still online until removed).
+- **Checked live:** all pages 200, 404 page, headers, canonical/og:image, AI answers from the new origin (curl and on the page), no console errors.
+
 ## Site live (2026-11-29)
 
 - **Live at https://adham-elgendy.nixura-notion-worker.workers.dev** (owner asked to make it live). `wrangler pages project create` did not create a classic Pages project: the current wrangler auto-configured the repo for Cloudflare Workers static assets (added `@astrojs/cloudflare`, root `wrangler.jsonc`, `public/.assetsignore`, scripts) and deployed it. Kept, with the worker name set to `adham-elgendy` so redeploys update the same site.
