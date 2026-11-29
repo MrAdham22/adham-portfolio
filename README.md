@@ -9,10 +9,11 @@ Personal portfolio of Adham Elgendy, Android developer (Kotlin, Jetpack Compose,
 | 3D hero | A three.js phone cycling real NixUra screens inside a dawn-coloured particle orb; follows the pointer; static phone until it loads or if WebGL is off |
 | English / Arabic | `/` and `/ar/`, full right-to-left layout, Arabic font (IBM Plex Sans Arabic), `hreflang` links |
 | Dark / light theme | Dark default, follows the system the first time, choice saved; no flash on load |
-| NixUra case study | Story, six highlights, clean-architecture diagram, AI fallback-chain diagram, swipeable screen gallery |
+| NixUra case study | Story, six highlights, clean-architecture diagram, AI fallback-chain diagram, live data-flow diagram (tap → ViewModel → Repository → Room, Flow back to the screen, Room ⇄ SyncEngine ⇄ Firestore), swipeable screen gallery |
 | More projects | Autimate (Best Capstone award), E-Commerce KMP, course apps, with GitHub links |
 | AI in my work | Four ways AI is used in Adham's work |
-| Skills, journey, certificates | Grouped skills, work/education timeline, certificates and awards |
+| Skills, journey, certificates | Grouped skills, a work/education timeline whose line fills as you scroll (steps light up when reached), certificates and awards |
+| Cursor follower | Soft dawn glow and a trailing ring that grows over clickable things; mouse/trackpad only, off under reduced motion, system cursor kept |
 | Contact | Email (copy button), LinkedIn, GitHub, CV download (phone number removed) |
 | AI assistant | Chat that answers from the portfolio. Uses the Worker when `PUBLIC_ASSISTANT_URL` is set; otherwise (or if the AI is down or over the limit) answers offline from the content |
 | Share preview | Open Graph image `public/og.png` (1200×627) for LinkedIn, WhatsApp, X; JSON-LD `Person` |

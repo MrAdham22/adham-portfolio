@@ -29,6 +29,20 @@ export interface UiStrings {
   architectureLayers: { name: string; body: string }[];
   fallbackTitle: string;
   fallbackOffline: string;
+  data: {
+    title: string;
+    lead: string;
+    tap: string;
+    viewModel: string;
+    repository: string;
+    room: string;
+    roomNote: string;
+    flow: string;
+    sync: string;
+    cloud: string;
+    syncNote: string;
+    signedIn: string;
+  };
   screensTitle: string;
   moreWorkTitle: string;
   aiEyebrow: string;
@@ -98,6 +112,20 @@ const en: UiStrings = {
   ],
   fallbackTitle: 'One AI request, many chances to answer',
   fallbackOffline: 'Offline coach',
+  data: {
+    title: 'How a tap is saved',
+    lead: 'The phone is the source of truth. The cloud is a copy that keeps your devices in step.',
+    tap: 'Your tap',
+    viewModel: 'ViewModel',
+    repository: 'Repository',
+    room: 'Room · on the phone',
+    roomNote: 'SQLite · v10 · tested migrations',
+    flow: 'Flow updates the screen instantly, even offline',
+    sync: 'SyncEngine',
+    cloud: 'Firestore · cloud',
+    syncNote: 'Changed rows go up, other devices’ changes come down. Newest edit wins; deletes are soft.',
+    signedIn: 'Signed in only',
+  },
   screensTitle: 'Inside the app',
   moreWorkTitle: 'More projects',
   aiEyebrow: 'AI in my work',
@@ -167,6 +195,20 @@ const ar: UiStrings = {
   ],
   fallbackTitle: 'طلب ذكاء اصطناعي واحد، وفرص كثيرة للرد',
   fallbackOffline: 'مدرب بدون إنترنت',
+  data: {
+    title: 'كيف تُحفظ لمستك',
+    lead: 'الهاتف هو المصدر الأساسي للبيانات، والسحابة نسخة تُبقي أجهزتك متطابقة.',
+    tap: 'لمستك',
+    viewModel: 'ViewModel',
+    repository: 'Repository',
+    room: 'Room · على الهاتف',
+    roomNote: 'SQLite · الإصدار 10 · ترحيلات مختبَرة',
+    flow: 'Flow يحدّث الشاشة فورًا، حتى بدون إنترنت',
+    sync: 'SyncEngine',
+    cloud: 'Firestore · السحابة',
+    syncNote: 'الصفوف المتغيرة تصعد، وتغييرات الأجهزة الأخرى تنزل. أحدث تعديل يفوز، والحذف ناعم.',
+    signedIn: 'عند تسجيل الدخول فقط',
+  },
   screensTitle: 'من داخل التطبيق',
   moreWorkTitle: 'مشاريع أخرى',
   aiEyebrow: 'الذكاء الاصطناعي في عملي',

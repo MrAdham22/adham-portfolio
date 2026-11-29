@@ -27,6 +27,15 @@ Desktop after: 100 in all four categories for `/` and `/ar/` (LCP 0.5 s / 0.6 s)
 
 Causes and fixes: the 3D scene built a reflection environment and physical-material shaders in one long task → three lights + standard material, startup split across frames, shaders compiled before the first frame, and the scene now starts on first interaction or ~3.5 s after load (checked: live 1.45 s after a pointer move; live after idle with no input). Headline faded in from opacity 0 → it only rises now. Render-blocking CSS → inlined. 600 px screenshots on phones → 300 px variants via `srcset`. Logo and language link names did not match visible text → fixed. Added `_headers` (CSP, cache), `robots.txt`, `sitemap.xml`, 404 page, CI workflow, typed env, `.nvmrc`, `npm run verify`.
 
+### Owner feedback round (2026-11-29)
+
+- Assistant button covered the footer icons at the bottom: footer bottom padding now clears it (checked: links end at 796 px, button starts at 822 px, 1440×900).
+- The g and y of the gradient name were cut off: `background-clip: text` only paints inside the box; extra bottom padding fixes it (checked in a screenshot).
+- Journey line now fills with scroll and lights each step (`domain/timeline.ts`, 4 tests; `scripts/timelineProgress.ts`). First version faded unreached cards to 35% and Lighthouse accessibility fell to 97 (contrast); text now never fades.
+- New live data-flow diagram under NixUra (`DataFlowDiagram.astro`), EN/AR, stacks on phones. Facts taken from NixUra's PROJECT_CONTEXT (Room v10 source of truth, Flow, SyncEngine, Firestore, newest edit wins, soft deletes).
+- Cursor follower (`scripts/cursor.ts`): checked that it appears and grows over a button with a mouse pointer.
+- After: Lighthouse 100/100/100/100 mobile and desktop, and mobile `/ar/`. 30 tests pass.
+
 ### Laptop and desktop pass (2026-11-29)
 
 Checked with real-size headless Chrome screenshots and measurements at 1024×768, 1280×720, 1366×768, 1440×900, 1536×864, 1920×1080 and 2560×1440.

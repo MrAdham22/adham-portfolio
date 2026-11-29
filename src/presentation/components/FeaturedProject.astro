@@ -4,6 +4,7 @@ import { featuredProject } from '../../domain/usecases';
 import { UI } from '../i18n/ui';
 import Icon from './Icon.astro';
 import { shotSrcset } from '../images';
+import DataFlowDiagram from './DataFlowDiagram.astro';
 import type { IconName } from './iconNames';
 
 interface Props { portfolio: Portfolio }
@@ -86,6 +87,8 @@ const fan = p.screenshots.slice(0, 3);
         </div>
       </figure>
     </div>
+
+    <DataFlowDiagram locale={locale} />
 
     <div class="gallery-head">
       <h3>{t.screensTitle}</h3>

@@ -13,9 +13,10 @@ const t = UI[portfolio.locale];
       <span class="eyebrow">{t.journeyEyebrow}</span>
       <h2 id="journey-title">{t.journeyTitle}</h2>
     </header>
-    <ol class="timeline">
+    <ol class="timeline" data-timeline>
+      <span class="track" aria-hidden="true"><span class="fill" data-fill></span></span>
       {portfolio.timeline.map((e) => (
-        <li class={`entry ${e.kind}`}>
+        <li class={`entry ${e.kind}`} data-entry>
           <span class="dot" aria-hidden="true"><Icon name={e.kind === 'work' ? 'layers' : 'award'} /></span>
           <div class="card">
             <div class="meta">
@@ -34,19 +35,41 @@ const t = UI[portfolio.locale];
 
 <style>
   .timeline { list-style: none; padding: 0; margin: 0; position: relative; display: grid; gap: 20px; max-width: 880px; }
-  .timeline::before {
-    content: ''; position: absolute; inset-block: 8px; inset-inline-start: 21px; width: 2px;
-    background: linear-gradient(var(--rose), var(--dawn), transparent);
+
+  /* The line: a faint track, and a dawn-coloured fill that grows with scroll (scaleY, GPU only). */
+  .track {
+    position: absolute; inset-block: 8px; inset-inline-start: 21px; width: 2px;
+    background: var(--border); border-radius: 2px; overflow: hidden;
   }
+  .fill {
+    position: absolute; inset: 0;
+    background: linear-gradient(var(--rose), var(--dawn));
+    transform-origin: top; transform: scaleY(var(--p, 1));
+  }
+
   .entry { display: grid; grid-template-columns: 44px 1fr; gap: 20px; align-items: start; }
   .dot {
     position: relative; z-index: 1; display: grid; place-items: center;
     width: 44px; height: 44px; border-radius: 50%;
     background: var(--bg); border: 2px solid var(--rose); color: var(--accent);
+    transition: background-color 0.4s var(--ease), color 0.4s, box-shadow 0.4s, border-color 0.4s;
   }
   .education .dot { border-color: var(--dawn); }
   .dot :global(svg) { width: 20px; height: 20px; }
   .card { display: grid; gap: 6px; }
+
+  /* Scroll mode (set by the script; without it everything simply shows). */
+  .timeline.is-live .entry .dot { border-color: var(--border-strong); color: var(--muted); }
+  /* Text is never faded (it must stay readable if someone jumps here from the menu):
+     an unreached card just sits a little lower; a reached one rises and its edge lights. */
+  .card { transition: transform 0.6s var(--ease), border-color 0.6s, box-shadow 0.6s; }
+  .timeline.is-live .entry .card { transform: translateY(14px); }
+  .timeline.is-live .entry.is-reached .dot {
+    background: var(--grad); border-color: transparent; color: #fff;
+    box-shadow: 0 0 0 6px rgb(243 159 90 / 0.15), 0 10px 24px -8px rgb(174 68 90 / 0.8);
+  }
+  .timeline.is-live .entry.is-reached .card { transform: none; border-color: rgb(243 159 90 / 0.4); box-shadow: 0 18px 40px -28px rgb(243 159 90 / 0.6); }
+
   .meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
   .kind { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
   :global(html[lang='ar']) .kind { font-family: var(--font-body); letter-spacing: 0; }
@@ -55,3 +78,8 @@ const t = UI[portfolio.locale];
   .org { font-weight: 600; color: var(--ink-2); }
   .card p:last-child { color: var(--ink-2); font-size: 0.95rem; }
 </style>
+
+<script>
+  import { initTimelineProgress } from '../scripts/timelineProgress';
+  document.querySelectorAll<HTMLElement>('[data-timeline]').forEach(initTimelineProgress);
+</script>

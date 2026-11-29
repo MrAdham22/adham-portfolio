@@ -67,5 +67,9 @@ const ogImage = new URL('/og.png', site).href;
     <a class="skip-link" href="#main">{t.skip}</a>
     <div class="ambient" aria-hidden="true"></div>
     <slot />
+    <script>
+      import { initCursor } from '../presentation/scripts/cursor';
+      initCursor();
+    </script>
   </body>
 </html>

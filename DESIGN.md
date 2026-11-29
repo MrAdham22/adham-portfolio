@@ -31,5 +31,7 @@ Pill buttons (`.btn-primary` gradient, `.btn-ghost` glass), glass cards (`.card`
 
 - The hero enters once on load (staggered rise). The headline and intro only rise (never start invisible, for LCP). No fade-in on scroll.
 - Hover: buttons lift 2px and press on click, linked cards lift 2px, underlines draw, the NixUra phone fan opens.
-- Loops: the hero 3D, floating tags, the fallback-chain pulse (3 s), the tech strip (pause button). All stop under `prefers-reduced-motion`.
+- Scroll: the Journey line fills with scroll and lights each step (text never fades, for readability). This is the only scroll-linked effect.
+- Cursor: dawn glow behind content plus a 34px ring (grows ×1.7 over interactive elements); fine pointers only; loop stops when settled.
+- Loops: the hero 3D, the data-flow diagram pulses (4 s), floating tags, the fallback-chain pulse (3 s), the tech strip (pause button). All stop under `prefers-reduced-motion`.
 - 3D: starts on first interaction or ~3.5 s after load, ≤60 fps, stops off screen and in background tabs, pixel ratio ≤1.75 (≤1.5 on small screens), fewer particles on phones.
