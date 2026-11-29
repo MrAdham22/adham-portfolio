@@ -1,5 +1,12 @@
 # Development status
 
+## AI assistant deployed (2026-11-29)
+
+- Worker `adham-portfolio-assistant` deployed with the owner's OK: `https://adham-portfolio-assistant.nixura-notion-worker.workers.dev/chat`. KV namespace `LIMITS` created (id in `worker/wrangler.jsonc`, not secret). Allowed origins: `adham-elgendy.pages.dev`, `localhost:4321`, `localhost:4400`.
+- No API keys yet: Gemini, Groq and OpenRouter are skipped, so answers come from **Cloudflare Workers AI** (no key needed). Checked live: an English question got an accurate answer from the portfolio facts; an Arabic question got a correct Arabic answer; a request from another website got 403. The chat on the page answered a two-part question through the Worker (no offline note).
+- The site uses the deployed Worker by default (`src/data/config.ts`, `assistantUrl`, tested); `PUBLIC_ASSISTANT_URL` overrides it.
+- **Next (owner):** add free Gemini and Groq keys with `npx wrangler secret put` (better English and Arabic). If the Pages project gets a different name than `adham-elgendy`, add its address to `ALLOWED_ORIGINS` and redeploy.
+
 ## Where we are now (2026-11-29)
 
 The site is built and runs locally in English and Arabic, dark and light. Code is on GitHub (public): https://github.com/MrAdham22/adham-portfolio. First CI run passed (tests, type checks, build). Not deployed yet (no Cloudflare Pages project, no Worker).

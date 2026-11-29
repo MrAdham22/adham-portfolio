@@ -16,13 +16,13 @@ Personal portfolio of Adham Elgendy, Android developer (Kotlin, Jetpack Compose,
 | Skills, journey, certificates | Grouped skills, a work/education timeline whose line fills as you scroll (steps light up when reached), certificates and awards |
 | Constellation background | Faint dots across the whole page that link up, draw lines to the cursor and drift away from it; mouse/trackpad only, off under reduced motion, starts after first paint, 60 fps while moving and 30 fps at rest, stops in background tabs |
 | Contact | Email (copy button), LinkedIn, GitHub, CV download (phone number removed) |
-| AI assistant | Chat that answers from the portfolio. Uses the Worker when `PUBLIC_ASSISTANT_URL` is set; otherwise (or if the AI is down or over the limit) answers offline from the content |
+| AI assistant | Real AI chat that answers from the portfolio content, through the deployed Worker `adham-portfolio-assistant` (Gemini → Groq → Cloudflare Workers AI → OpenRouter; services without a key are skipped). 20 questions per visitor per day; if the AI is down or over the limit it answers offline from the content |
 | Share preview | Open Graph image `public/og.png` (1200×627) for LinkedIn, WhatsApp, X; JSON-LD `Person` |
 | Production basics | Security headers and cache rules (`public/_headers`), `robots.txt`, `sitemap.xml` with hreflang, bilingual 404 page |
 | Quality gate | GitHub Actions CI runs tests, type checks and the build on every push (`.github/workflows/ci.yml`) |
 | Speed | Lighthouse 100/100/100/100 on mobile and desktop (local production build, 2026-11-29) |
 
-**Planned / not done:** custom domain, credential links for certificates (waiting for the links), deployed Worker.
+**Planned / not done:** custom domain, credential links for certificates (waiting for the links), Gemini/Groq keys on the Worker (it runs on Cloudflare Workers AI until then).
 
 ## Stack
 
@@ -51,7 +51,7 @@ npx wrangler secret put GEMINI_API_KEY       # also GROQ_API_KEY, OPENROUTER_API
 npx wrangler deploy
 ```
 
-Then set `PUBLIC_ASSISTANT_URL=https://<worker>.workers.dev/chat` for the site build (Cloudflare Pages env var or `.env`).
+The site uses the deployed Worker by default (`src/data/config.ts`); `PUBLIC_ASSISTANT_URL` overrides it (`off` = offline answers only).
 
 ## Structure
 

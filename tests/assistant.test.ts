@@ -58,3 +58,14 @@ describe('AssistantViewModel', () => {
     expect(seen).toHaveLength(500);
   });
 });
+
+import { assistantUrl, DEFAULT_ASSISTANT_URL } from '../src/data/config';
+
+describe('assistantUrl', () => {
+  it('uses the deployed Worker by default, an override when given, and nothing when turned off', () => {
+    expect(assistantUrl(undefined)).toBe(DEFAULT_ASSISTANT_URL);
+    expect(assistantUrl('  ')).toBe(DEFAULT_ASSISTANT_URL);
+    expect(assistantUrl('https://example.test/chat')).toBe('https://example.test/chat');
+    expect(assistantUrl('off')).toBe('');
+  });
+});

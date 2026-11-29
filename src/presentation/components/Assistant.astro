@@ -2,11 +2,12 @@
 import type { Portfolio } from '../../domain/models';
 import { UI } from '../i18n/ui';
 import Icon from './Icon.astro';
+import { assistantUrl } from '../../data/config';
 
 interface Props { portfolio: Portfolio }
 const { portfolio } = Astro.props;
 const t = UI[portfolio.locale].assistant;
-const endpoint = import.meta.env.PUBLIC_ASSISTANT_URL ?? '';
+const endpoint = assistantUrl(import.meta.env.PUBLIC_ASSISTANT_URL);
 ---
 <div class="assistant" data-assistant data-endpoint={endpoint} data-locale={portfolio.locale}>
   <script type="application/json" data-portfolio set:html={JSON.stringify(portfolio)} />

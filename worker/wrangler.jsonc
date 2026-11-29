@@ -8,10 +8,10 @@
   "ai": { "binding": "AI" },
   "kv_namespaces": [
     // Create once with: npx wrangler kv namespace create LIMITS   then paste the id here.
-    { "binding": "LIMITS", "id": "REPLACE_WITH_KV_NAMESPACE_ID" }
+    { "binding": "LIMITS", "id": "2212197a2e934eee8a5a49779b2df087" }
   ],
   "vars": {
-    "ALLOWED_ORIGINS": "https://adham-elgendy.pages.dev,http://localhost:4321",
+    "ALLOWED_ORIGINS": "https://adham-elgendy.pages.dev,http://localhost:4321,http://localhost:4400",
     "PROVIDER_ORDER": "gemini,groq,cloudflare,openrouter",
     "DAILY_LIMIT": "20",
     "GEMINI_MODEL": "gemini-flash-lite-latest",
