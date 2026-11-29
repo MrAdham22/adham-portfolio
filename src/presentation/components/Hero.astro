@@ -113,6 +113,7 @@ const facts = profile.stats.filter((s) => s.hero);
      the canvas's square corners. */
   .stage :global(canvas) {
     position: absolute; inset: -10%; width: 120% !important; height: 120% !important;
+    max-width: none; /* the global `canvas { max-width: 100% }` squeezed it sideways */
     opacity: 0; transition: opacity 0.9s var(--ease);
     -webkit-mask-image: radial-gradient(circle closest-side, #000 72%, transparent 100%);
             mask-image: radial-gradient(circle closest-side, #000 72%, transparent 100%);
