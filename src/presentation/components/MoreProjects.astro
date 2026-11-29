@@ -1,0 +1,60 @@
+---
+import type { Portfolio } from '../../domain/models';
+import { otherProjects } from '../../domain/usecases';
+import { UI } from '../i18n/ui';
+import Icon from './Icon.astro';
+
+interface Props { portfolio: Portfolio }
+const { portfolio } = Astro.props;
+const t = UI[portfolio.locale];
+const projects = otherProjects(portfolio);
+---
+<div class="wrap more">
+  <h3>{t.moreWorkTitle}</h3>
+  <ul class="grid">
+    {projects.map((p) => (
+      <li class="card is-link">
+        <div class="top">
+          <span class={`badge ${p.status}`}>{p.status === 'award' && <Icon name="award" />}{p.statusLabel}</span>
+          <span class="year">{p.year}</span>
+        </div>
+        <h4>{p.name}</h4>
+        <p class="tagline">{p.tagline}</p>
+        <p class="summary">{p.summary}</p>
+        <ul class="chips">{p.stack.map((s) => <li class="chip">{s}</li>)}</ul>
+        <div class="links">
+          {p.links.map((l) => (
+            <a class="link link-draw" href={l.href} target="_blank" rel="noopener">
+              <Icon name="github" />{l.label}<Icon name="external" class="ext" />
+            </a>
+          ))}
+        </div>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .more { margin-top: clamp(56px, 8vw, 96px); }
+  h3 { font-size: var(--step-2); margin-bottom: 20px; }
+  .grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .grid > li { display: flex; flex-direction: column; gap: 12px; }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; font-weight: 600;
+    padding: 5px 11px; border-radius: 999px; border: 1px solid var(--border-strong); color: var(--ink-2);
+  }
+  .badge.award { color: var(--dawn); border-color: rgb(243 159 90 / 0.45); background: rgb(243 159 90 / 0.1); }
+  .badge :global(svg) { width: 15px; height: 15px; }
+  .year { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); }
+  h4 { font-size: var(--step-2); }
+  .tagline { font-weight: 600; }
+  .summary { color: var(--ink-2); font-size: 0.94rem; flex: 1; }
+  .chips { padding: 0; margin: 0; list-style: none; }
+  .links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 4px; }
+  .link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; font-size: 0.92rem; }
+  .link :global(svg) { width: 18px; height: 18px; }
+  .link :global(.ext) { width: 14px; height: 14px; color: var(--accent); }
+  :global(html[dir='rtl']) .link :global(.ext) { transform: scaleX(-1); }
+  @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,87 @@
+---
+import type { Portfolio } from '../../domain/models';
+import { UI } from '../i18n/ui';
+import Icon from './Icon.astro';
+import type { IconName } from './iconNames';
+
+interface Props { portfolio: Portfolio }
+const { portfolio } = Astro.props;
+const { profile, locale } = portfolio;
+const t = UI[locale];
+const email = profile.links.find((l) => l.kind === 'email')!;
+const social = profile.links.filter((l) => l.kind === 'linkedin' || l.kind === 'github');
+const cv = profile.links.find((l) => l.kind === 'cv')!;
+const icon: Record<string, IconName> = { linkedin: 'linkedin', github: 'github' };
+---
+<section class="section contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <div class="panel">
+      <span class="eyebrow">{t.contactEyebrow}</span>
+      <h2 id="contact-title">{t.contactTitle}</h2>
+      <p class="lead">{t.contactLead}</p>
+
+      <div class="email-row">
+        <a class="email" href={email.href} dir="ltr">{email.display}</a>
+        <button class="btn btn-ghost" type="button" data-copy={email.display} data-copied={t.copied}>
+          <Icon name="copy" /><span>{t.copyEmail}</span>
+        </button>
+      </div>
+
+      <div class="actions">
+        <a class="btn btn-primary" href={email.href}><Icon name="mail" />{email.label}</a>
+        {social.map((l) => (
+          <a class="btn btn-ghost" href={l.href} target="_blank" rel="noopener"><Icon name={icon[l.kind]} />{l.label}</a>
+        ))}
+        <a class="btn btn-ghost" href={cv.href} download><Icon name="download" />{cv.label}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .panel {
+    position: relative; overflow: hidden;
+    display: grid; gap: 22px; justify-items: start;
+    padding: clamp(32px, 6vw, 80px);
+    border-radius: var(--radius-l);
+    border: 1px solid var(--border-strong);
+    background:
+      radial-gradient(70% 120% at 100% 100%, rgb(243 159 90 / 0.35), transparent 60%),
+      radial-gradient(60% 100% at 0% 0%, rgb(134 37 73 / 0.45), transparent 60%),
+      var(--bg-2);
+  }
+  :global([data-theme='light']) .panel {
+    background:
+      radial-gradient(70% 120% at 100% 100%, rgb(243 159 90 / 0.3), transparent 60%),
+      radial-gradient(60% 100% at 0% 0%, rgb(232 188 185 / 0.7), transparent 60%),
+      #fff;
+  }
+  h2 { font-size: var(--step-4); max-width: 18ch; }
+  .lead { color: var(--ink-2); font-size: var(--step-1); max-width: 46ch; }
+  .email-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
+  .email {
+    font-family: var(--font-display); font-weight: 600;
+    font-size: clamp(1.2rem, 0.6rem + 2.6vw, 2.4rem);
+    background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent;
+    word-break: break-all;
+  }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+  @media (max-width: 600px) {
+    .actions { display: grid; width: 100%; }
+    .actions .btn { width: 100%; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
+    const label = btn.querySelector('span');
+    const original = label?.textContent ?? '';
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy ?? '');
+        if (label) label.textContent = btn.dataset.copied ?? '';
+        setTimeout(() => { if (label) label.textContent = original; }, 1800);
+      } catch { /* clipboard blocked: the mailto link still works */ }
+    });
+  });
+</script>

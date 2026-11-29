@@ -1,0 +1,121 @@
+---
+import type { Locale } from '../../domain/models';
+import { ALT_LOCALE, UI } from '../i18n/ui';
+import Icon from './Icon.astro';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = UI[locale];
+const alt = ALT_LOCALE[locale];
+const links = [
+  ['about', t.nav.about],
+  ['work', t.nav.work],
+  ['ai', t.nav.ai],
+  ['skills', t.nav.skills],
+  ['journey', t.nav.journey],
+  ['contact', t.nav.contact],
+] as const;
+---
+<header class="site-header" data-header>
+  <div class="wrap bar">
+    <a class="brand" href={locale === 'ar' ? '/ar/' : '/'}>
+      <span class="mark" aria-hidden="true">AE</span>
+      <span class="brand-name">{locale === 'ar' ? 'أدهم' : 'Adham'}<span class="dot">.</span></span>
+    </a>
+
+    <nav class="nav-links" aria-label="Main">
+      {links.map(([id, label]) => <a class="link-draw" href={`#${id}`}>{label}</a>)}
+    </nav>
+
+    <div class="actions">
+      <a class="icon-btn lang" href={alt.path} hreflang={alt.locale} lang={alt.locale}>{t.langSwitch}<span class="sr-only"> {t.langSwitchLabel}</span></a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label={t.themeToggle}>
+        <Icon name="sun" class="i-sun" />
+        <Icon name="moon" class="i-moon" />
+      </button>
+      <a class="btn btn-primary talk" href="#contact">{t.letsTalk}</a>
+      <button
+        class="icon-btn menu-btn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        data-menu-toggle
+        data-label-open={t.menuOpen}
+        data-label-close={t.menuClose}
+        aria-label={t.menuOpen}
+      >
+        <Icon name="menu" class="i-open" />
+        <Icon name="close" class="i-close" />
+      </button>
+    </div>
+  </div>
+
+</header>
+
+<!-- Outside <header>: its backdrop-filter would trap a fixed child inside the bar. -->
+<div class="mobile-menu" id="mobile-menu" data-menu hidden>
+  <nav class="wrap" aria-label="Mobile">
+    {links.map(([id, label], i) => <a href={`#${id}`} style={`--i:${i}`}>{label}</a>)}
+    <a class="btn btn-primary" href="#contact">{t.letsTalk}</a>
+  </nav>
+</div>
+
+<style>
+  .site-header {
+    position: fixed; inset: 0 0 auto; z-index: 50;
+    transition: background-color 0.3s, border-color 0.3s, backdrop-filter 0.3s;
+    border-bottom: 1px solid transparent;
+  }
+  .site-header.is-scrolled {
+    background: color-mix(in srgb, var(--bg) 78%, transparent);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border-color: var(--border);
+  }
+  .bar { height: var(--header-h); display: flex; align-items: center; gap: 24px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; min-height: 44px; }
+  .mark {
+    display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px;
+    background: var(--grad); color: #fff; font-size: 0.85rem; letter-spacing: 0.04em;
+    font-family: 'Space Grotesk Variable', sans-serif;
+  }
+  .dot { color: var(--dawn); }
+  .nav-links { display: flex; gap: 26px; margin-inline: auto; font-size: 0.94rem; color: var(--ink-2); }
+  .nav-links a { padding-block: 6px; transition: color 0.2s; }
+  .nav-links a:hover, .nav-links a.is-active { color: var(--ink); }
+  .actions { display: flex; align-items: center; gap: 10px; }
+  .lang { font-weight: 700; font-size: 0.95rem; }
+  .lang:lang(ar) { font-family: 'IBM Plex Sans Arabic', sans-serif; font-size: 1.1rem; }
+  .talk { min-height: 44px; padding-inline: 20px; }
+  .menu-btn { display: none; }
+
+  .mobile-menu {
+    position: fixed; inset: var(--header-h) 0 0; z-index: 49;
+    background: var(--bg);
+    padding-block: 32px;
+    overflow-y: auto;
+  }
+  .mobile-menu nav { display: grid; gap: 4px; }
+  .mobile-menu a:not(.btn) {
+    font-family: var(--font-display); font-size: var(--step-3); font-weight: 600;
+    padding-block: 10px; border-bottom: 1px solid var(--border);
+  }
+  .mobile-menu .btn { margin-top: 28px; width: 100%; }
+  @media (prefers-reduced-motion: no-preference) {
+    .mobile-menu:not([hidden]) a { animation: enter 0.5s var(--ease) both; animation-delay: calc(var(--i, 0) * 40ms); }
+  }
+
+  @media (max-width: 1040px) {
+    .nav-links { display: none; }
+    .actions { margin-inline-start: auto; }
+  }
+  @media (max-width: 720px) {
+    .talk { display: none; }
+    .menu-btn { display: inline-grid; }
+  }
+</style>
+
+<script>
+  import { initHeader } from '../scripts/header';
+  initHeader();
+</script>

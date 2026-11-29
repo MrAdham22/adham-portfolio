@@ -1,0 +1,195 @@
+---
+import type { Portfolio } from '../../domain/models';
+import { HERO_SCREENS } from '../../data/content/shared';
+import { UI } from '../i18n/ui';
+import Icon from './Icon.astro';
+import { shotSrcset } from '../images';
+
+interface Props { portfolio: Portfolio }
+const { portfolio } = Astro.props;
+const { profile, locale } = portfolio;
+const t = UI[locale];
+const [first, ...rest] = profile.name.split(' ');
+const screens = HERO_SCREENS.map((s) => `/img/nixura/${s}.webp`);
+const tags = locale === 'ar' ? ['يعمل بدون إنترنت', 'EN / عربي', 'مدرب ذكي'] : ['Offline-first', 'EN / عربي', 'AI coach'];
+---
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="copy enter">
+      <p class="status"><span class="pulse" aria-hidden="true"></span>{profile.availability}</p>
+      <h1>
+        <span class="first">{first}</span>
+        <span class="last grad-text">{rest.join(' ')}</span>
+      </h1>
+      <p class="role">{profile.role} <span aria-hidden="true">·</span> Kotlin <span aria-hidden="true">·</span> Compose <span aria-hidden="true">·</span> KMP</p>
+      <p class="lead">{profile.headline}</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#work">{t.heroSeeWork}<Icon name="arrow" class="flip" /></a>
+        <button class="btn btn-ghost" type="button" data-open-assistant><Icon name="spark" />{t.heroAskAi}</button>
+      </div>
+      <ul class="facts" aria-label={locale === 'ar' ? 'أرقام سريعة' : 'Quick facts'}>
+        {profile.stats.slice(0, 3).map((s) => (
+          <li><strong>{s.value}</strong><span>{s.label}</span></li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="stage" data-hero3d data-screens={JSON.stringify(screens)} aria-label={t.heroPhoneAlt} role="img">
+      <div class="orb" aria-hidden="true"></div>
+      <div class="fallback-phone" aria-hidden="true">
+        <img src={screens[0]} srcset={shotSrcset(screens[0])} sizes="(max-width: 900px) 38vw, 240px" alt="" width="600" height="1347" fetchpriority="high" decoding="async" />
+      </div>
+      {tags.map((tag, i) => <span class={`tag tag-${i}`} aria-hidden="true">{tag}</span>)}
+    </div>
+  </div>
+  <a class="scroll-cue" href="#about" aria-label={t.heroScroll}><span></span></a>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: grid; align-items: center;
+    padding-top: calc(var(--header-h) + 24px);
+    padding-bottom: 48px;
+    overflow: clip;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: center;
+    gap: clamp(24px, 4vw, 64px);
+  }
+  .copy { display: grid; gap: 22px; justify-items: start; position: relative; z-index: 2; }
+  .status {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 8px 14px; border-radius: 999px;
+    background: var(--surface); border: 1px solid var(--border);
+    font-size: 0.86rem; color: var(--ink-2);
+    backdrop-filter: blur(8px);
+  }
+  .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 0 var(--ok); flex: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .pulse { animation: ping 2.4s var(--ease) infinite; }
+  }
+  @keyframes ping { 0% { box-shadow: 0 0 0 0 rgb(95 211 154 / 0.6); } 70%, 100% { box-shadow: 0 0 0 10px rgb(95 211 154 / 0); } }
+
+  h1 {
+    font-size: var(--step-5);
+    font-weight: 700;
+    line-height: 0.92;
+    letter-spacing: -0.045em;
+    display: grid;
+  }
+  :global(html[lang='ar']) h1 { line-height: 1.15; letter-spacing: 0; }
+  .role { font-family: var(--font-mono); font-size: var(--step--1); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+  :global(html[lang='ar']) .role { font-family: var(--font-body); letter-spacing: 0; text-transform: none; font-weight: 600; font-size: var(--step-0); }
+  .lead { font-size: var(--step-1); color: var(--ink-2); max-width: 34ch; line-height: 1.5; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  .facts {
+    list-style: none; padding: 0; margin: 6px 0 0;
+    display: flex; flex-wrap: wrap; gap: clamp(18px, 3vw, 36px);
+  }
+  .facts li { display: grid; gap: 2px; max-width: 10rem; }
+  .facts strong { font-family: var(--font-display); font-size: var(--step-2); line-height: 1; }
+  .facts span { font-size: 0.82rem; color: var(--muted); line-height: 1.35; }
+
+  /* 3D stage */
+  .stage {
+    position: relative;
+    aspect-ratio: 1 / 1.08;
+    width: 100%;
+    max-width: 640px;
+    justify-self: center;
+    touch-action: pan-y;
+  }
+  .stage :global(canvas) {
+    position: absolute; inset: 0; width: 100% !important; height: 100% !important;
+    opacity: 0; transition: opacity 0.9s var(--ease);
+  }
+  .stage.is-live :global(canvas) { opacity: 1; }
+  .orb {
+    position: absolute; inset: 12%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 45%, rgb(243 159 90 / 0.55), rgb(174 68 90 / 0.35) 40%, rgb(69 25 82 / 0) 70%);
+    filter: blur(30px);
+  }
+  .fallback-phone {
+    position: absolute; left: 50%; top: 50%;
+    width: 38%; transform: translate(-50%, -50%) rotate(-6deg);
+    padding: 2.2%; border-radius: 13% / 6%;
+    background: linear-gradient(145deg, #3a2a52, #191530);
+    box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.7), inset 0 0 0 1px rgb(255 255 255 / 0.12);
+    transition: opacity 0.6s var(--ease);
+  }
+  .fallback-phone img { border-radius: 11% / 5%; }
+  .stage.is-live .fallback-phone { opacity: 0; }
+
+  .tag {
+    position: absolute; z-index: 2;
+    padding: 8px 14px; border-radius: 999px;
+    font-size: 0.82rem; font-weight: 600; white-space: nowrap;
+    background: color-mix(in srgb, var(--bg) 60%, transparent);
+    border: 1px solid var(--border-strong);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    box-shadow: var(--shadow);
+  }
+  .tag-0 { top: 16%; inset-inline-start: 2%; }
+  .tag-1 { top: 48%; inset-inline-end: 0; }
+  .tag-2 { bottom: 12%; inset-inline-start: 8%; }
+  @media (prefers-reduced-motion: no-preference) {
+    .tag { animation: float 6s ease-in-out infinite; }
+    .tag-1 { animation-delay: -2s; }
+    .tag-2 { animation-delay: -4s; }
+  }
+  @keyframes float { 50% { transform: translateY(-8px); } }
+
+  .scroll-cue {
+    position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%);
+    width: 44px; height: 44px; display: grid; place-items: center;
+  }
+  .scroll-cue span {
+    width: 22px; height: 34px; border-radius: 12px; border: 1.5px solid var(--border-strong); position: relative;
+  }
+  .scroll-cue span::after {
+    content: ''; position: absolute; left: 50%; top: 7px; width: 3px; height: 7px; margin-left: -1.5px;
+    border-radius: 2px; background: var(--accent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-cue span::after { animation: wheel 2s var(--ease) infinite; }
+  }
+  @keyframes wheel { 60%, 100% { transform: translateY(12px); opacity: 0; } }
+
+  /* Short laptop screens (1280x720, 1366x768): size the hero by height too, so the whole
+     first screen (name, intro, buttons, facts) fits without scrolling. */
+  @media (min-width: 901px) and (max-height: 860px) {
+    .hero { padding-top: calc(var(--header-h) + 8px); padding-bottom: 24px; }
+    .copy { gap: clamp(10px, 2.2vh, 22px); }
+    h1 { font-size: clamp(3.2rem, 12.5vh, 8.4rem); }
+    .lead { font-size: clamp(1.05rem, 2.6vh, 1.45rem); }
+    .facts strong { font-size: clamp(1.4rem, 3.6vh, 2.1rem); }
+    .stage { max-height: calc(100svh - var(--header-h) - 40px); }
+  }
+  @media (max-height: 760px) { .scroll-cue { display: none; } }
+  /* Big monitors: a wider, taller stage so the hero does not look lost. */
+  @media (min-width: 1600px) { .stage { max-width: 720px; } }
+
+  @media (max-width: 900px) {
+    .hero { min-height: auto; padding-bottom: 72px; }
+    .hero-grid { grid-template-columns: 1fr; }
+    .stage { max-width: 440px; aspect-ratio: 1 / 1; margin-top: -8px; }
+    .scroll-cue { display: none; }
+  }
+  @media (max-width: 520px) {
+    .cta { display: grid; width: 100%; }
+    .cta .btn { width: 100%; }
+    .tag { font-size: 0.74rem; padding: 6px 11px; }
+  }
+</style>
+
+<script>
+  import { mountHero3d } from '../scripts/hero3d';
+  const stage = document.querySelector<HTMLElement>('[data-hero3d]');
+  if (stage) mountHero3d(stage);
+</script>

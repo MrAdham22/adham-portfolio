@@ -1,0 +1,39 @@
+---
+import type { Locale } from '../domain/models';
+import { portfolioRepository } from '../data/staticPortfolioRepository';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import About from './components/About.astro';
+import AiSection from './components/AiSection.astro';
+import Assistant from './components/Assistant.astro';
+import Certificates from './components/Certificates.astro';
+import Contact from './components/Contact.astro';
+import FeaturedProject from './components/FeaturedProject.astro';
+import Footer from './components/Footer.astro';
+import Header from './components/Header.astro';
+import Hero from './components/Hero.astro';
+import Journey from './components/Journey.astro';
+import MoreProjects from './components/MoreProjects.astro';
+import Skills from './components/Skills.astro';
+import TechStrip from './components/TechStrip.astro';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const portfolio = portfolioRepository.get(locale);
+---
+<BaseLayout locale={locale}>
+  <Header locale={locale} />
+  <main id="main">
+    <Hero portfolio={portfolio} />
+    <TechStrip locale={locale} />
+    <About portfolio={portfolio} />
+    <FeaturedProject portfolio={portfolio} />
+    <MoreProjects portfolio={portfolio} />
+    <AiSection portfolio={portfolio} />
+    <Skills portfolio={portfolio} />
+    <Journey portfolio={portfolio} />
+    <Certificates portfolio={portfolio} />
+    <Contact portfolio={portfolio} />
+  </main>
+  <Footer portfolio={portfolio} />
+  <Assistant portfolio={portfolio} />
+</BaseLayout>

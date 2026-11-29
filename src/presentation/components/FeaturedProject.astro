@@ -1,0 +1,242 @@
+---
+import type { Portfolio } from '../../domain/models';
+import { featuredProject } from '../../domain/usecases';
+import { UI } from '../i18n/ui';
+import Icon from './Icon.astro';
+import { shotSrcset } from '../images';
+import type { IconName } from './iconNames';
+
+interface Props { portfolio: Portfolio }
+const { portfolio } = Astro.props;
+const { locale } = portfolio;
+const t = UI[locale];
+const p = featuredProject(portfolio);
+const icons: IconName[] = ['layers', 'cloud', 'bot', 'globe', 'shield', 'check'];
+const chain = ['Gemini', 'Groq', 'Cloudflare AI', 'Mistral', 'OpenRouter'];
+const fan = p.screenshots.slice(0, 3);
+---
+<section class="section" id="work" aria-labelledby="work-title">
+  <div class="wrap">
+    <header class="section-head">
+      <span class="eyebrow">{t.workEyebrow}</span>
+      <h2 id="work-title">{t.workTitle}</h2>
+    </header>
+
+    <article class="feature card" aria-labelledby="nixura-title">
+      <div class="info">
+        <div class="title-row">
+          <img class="app-icon" src="/img/nixura/icon.webp" alt="" width="64" height="64" loading="lazy" />
+          <div>
+            <span class="kicker">{t.caseStudy} · {p.year}</span>
+            <h3 id="nixura-title">{p.name}</h3>
+          </div>
+        </div>
+        <p class="status"><Icon name="play" />{p.statusLabel}</p>
+        <p class="tagline">{p.tagline}</p>
+        <p class="summary">{p.summary}</p>
+        <ul class="chips" aria-label="Stack">{p.stack.map((s) => <li class="chip">{s}</li>)}</ul>
+        <div class="links">
+          {p.links.map((l) => (
+            <a class="btn btn-ghost" href={l.href} target="_blank" rel="noopener"><Icon name="github" />{l.label}</a>
+          ))}
+        </div>
+      </div>
+      <div class="fan" aria-hidden="true">
+        {fan.map((s, i) => (
+          <figure class={`phone phone-${i}`}><img src={s.src} srcset={shotSrcset(s.src)} sizes="(max-width: 600px) 46vw, 260px" alt="" width="600" height="1347" loading="lazy" decoding="async" /></figure>
+        ))}
+      </div>
+    </article>
+
+    <ul class="highlights">
+      {p.highlights.map((h, i) => (
+        <li class="card">
+          <span class="h-icon"><Icon name={icons[i % icons.length]} /></span>
+          <h4>{h.title}</h4>
+          <p>{h.body}</p>
+        </li>
+      ))}
+    </ul>
+
+    <div class="diagrams">
+      <figure class="card diagram" aria-labelledby="arch-title">
+        <h4 id="arch-title">{t.architectureTitle}</h4>
+        <ol class="layers">
+          {t.architectureLayers.map((l, i) => (
+            <li class={`layer layer-${i}`}>
+              <strong>{l.name}</strong>
+              <span>{l.body}</span>
+            </li>
+          ))}
+        </ol>
+        <p class="note">commonMain · Android · iOS</p>
+      </figure>
+
+      <figure class="card diagram" aria-labelledby="fallback-title">
+        <h4 id="fallback-title">{t.fallbackTitle}</h4>
+        <div class="chain">
+          <div class="node node-app"><img src="/img/nixura/icon.webp" alt="" width="28" height="28" loading="lazy" />NixUra</div>
+          <div class="wire"><span class="pulse"></span></div>
+          <div class="node node-worker"><Icon name="cloud" />Cloudflare Worker</div>
+          <div class="wire"><span class="pulse"></span></div>
+          <ol class="providers">
+            {chain.map((c, i) => <li style={`--d:${i}`}>{c}</li>)}
+            <li class="offline" style={`--d:${chain.length}`}><Icon name="shield" />{t.fallbackOffline}</li>
+          </ol>
+        </div>
+      </figure>
+    </div>
+
+    <div class="gallery-head">
+      <h3>{t.screensTitle}</h3>
+    </div>
+    <ul class="gallery" tabindex="0" aria-label={t.screensTitle}>
+      {p.screenshots.map((s) => (
+        <li><img src={s.src} srcset={shotSrcset(s.src)} sizes="(max-width: 600px) 60vw, 250px" alt={s.alt} width="600" height="1347" loading="lazy" decoding="async" /></li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .feature {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(24px, 4vw, 56px);
+    padding: clamp(24px, 4vw, 52px);
+    border-radius: var(--radius-l);
+    overflow: hidden;
+    background:
+      radial-gradient(80% 90% at 100% 0%, rgb(174 68 90 / 0.22), transparent 60%),
+      var(--surface);
+  }
+  .info { display: grid; gap: 18px; align-content: start; }
+  .title-row { display: flex; align-items: center; gap: 16px; }
+  .app-icon { width: 64px; height: 64px; border-radius: 18px; box-shadow: 0 10px 30px -10px rgb(243 159 90 / 0.6); }
+  .kicker { font-family: var(--font-mono); font-size: var(--step--1); color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+  :global(html[lang='ar']) .kicker { font-family: var(--font-body); letter-spacing: 0; }
+  .feature h3 { font-size: var(--step-4); }
+  .status {
+    display: inline-flex; align-items: center; gap: 8px; justify-self: start;
+    padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: 0.9rem;
+    background: rgb(95 211 154 / 0.12); color: var(--ok); border: 1px solid rgb(95 211 154 / 0.3);
+  }
+  .status :global(svg) { width: 16px; height: 16px; }
+  .tagline { font-family: var(--font-display); font-size: var(--step-2); line-height: 1.2; }
+  .summary { color: var(--ink-2); max-width: 58ch; }
+  .chips { padding: 0; margin: 0; list-style: none; }
+  .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
+
+  .fan { position: relative; min-height: 440px; }
+  .phone {
+    position: absolute; top: 50%; left: 50%; margin: 0;
+    width: 46%; padding: 2.4%; border-radius: 13% / 6%;
+    background: linear-gradient(145deg, #3a2a52, #191530);
+    box-shadow: 0 40px 70px -30px rgb(0 0 0 / 0.8), inset 0 0 0 1px rgb(255 255 255 / 0.1);
+    transition: transform 0.6s var(--ease);
+  }
+  .phone img { border-radius: 11% / 5%; }
+  .phone-0 { transform: translate(-50%, -50%); z-index: 3; }
+  .phone-1 { transform: translate(-108%, -46%) rotate(-9deg) scale(0.86); z-index: 2; opacity: 0.9; }
+  .phone-2 { transform: translate(8%, -46%) rotate(9deg) scale(0.86); z-index: 1; opacity: 0.9; }
+  .feature:hover .phone-1 { transform: translate(-118%, -47%) rotate(-12deg) scale(0.86); }
+  .feature:hover .phone-2 { transform: translate(18%, -47%) rotate(12deg) scale(0.86); }
+
+  .highlights {
+    list-style: none; padding: 0; margin: 20px 0 0;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px;
+  }
+  .highlights li { display: grid; gap: 10px; align-content: start; }
+  .h-icon {
+    display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px;
+    background: linear-gradient(135deg, rgb(174 68 90 / 0.25), rgb(243 159 90 / 0.2));
+    color: var(--accent);
+  }
+  .h-icon :global(svg) { width: 22px; height: 22px; }
+  .highlights h4 { font-size: var(--step-1); }
+  .highlights p { color: var(--ink-2); font-size: 0.95rem; }
+
+  .diagrams { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 20px; margin-top: 20px; }
+  .diagram { margin: 0; display: grid; gap: 20px; align-content: start; }
+  .diagram h4 { font-size: var(--step-1); }
+  .layers { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .layer {
+    display: grid; gap: 2px; padding: 14px 18px; border-radius: 14px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    position: relative;
+  }
+  .layer strong { font-family: var(--font-mono); font-size: 0.88rem; letter-spacing: 0.04em; }
+  .layer span { font-size: 0.88rem; color: var(--ink-2); }
+  .layer-1 { border-color: var(--accent); background: linear-gradient(90deg, rgb(243 159 90 / 0.14), transparent); }
+  .layer + .layer::before {
+    content: ''; position: absolute; top: -11px; left: 50%; width: 1px; height: 10px; background: var(--border-strong);
+  }
+  .note { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); }
+
+  .chain { display: grid; gap: 0; justify-items: start; }
+  .node {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 10px 16px; border-radius: 12px; font-weight: 600; font-size: 0.92rem;
+    background: var(--surface-2); border: 1px solid var(--border-strong);
+  }
+  .node img { width: 28px; height: 28px; border-radius: 8px; }
+  .node :global(svg) { width: 20px; height: 20px; color: var(--accent); }
+  .wire { position: relative; width: 2px; height: 26px; margin-inline-start: 28px; background: var(--border-strong); overflow: hidden; }
+  .wire .pulse { position: absolute; left: 0; width: 2px; height: 10px; background: var(--dawn); top: -10px; }
+  .providers { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .providers li {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 12px; border-radius: 10px; font-size: 0.86rem; font-weight: 500;
+    border: 1px solid var(--border); background: var(--surface);
+  }
+  .providers li:not(:last-child)::after { content: '→'; color: var(--muted); margin-inline-start: 4px; }
+  :global(html[dir='rtl']) .providers li:not(:last-child)::after { content: '←'; }
+  .providers .offline { border-color: rgb(95 211 154 / 0.4); color: var(--ok); }
+  .providers .offline :global(svg) { width: 16px; height: 16px; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .wire .pulse { animation: down 3s var(--ease) infinite; }
+    .wire + .node + .wire .pulse { animation-delay: 0.5s; }
+    .providers li { animation: try 3s var(--ease) infinite; animation-delay: calc(1s + var(--d) * 0.18s); }
+    .chain:hover .wire .pulse, .chain:hover .providers li { animation-iteration-count: infinite; }
+  }
+  @keyframes down { 0% { top: -10px; } 35%, 100% { top: 30px; } }
+  @keyframes try {
+    0%, 100% { border-color: var(--border); }
+    8% { border-color: var(--dawn); box-shadow: 0 0 0 3px rgb(243 159 90 / 0.15); }
+    20% { border-color: var(--border); box-shadow: none; }
+  }
+
+  .gallery-head { margin: clamp(48px, 7vw, 80px) 0 20px; }
+  .gallery-head h3 { font-size: var(--step-2); }
+  .gallery {
+    list-style: none; margin: 0; padding: 4px 4px 20px;
+    display: grid; grid-auto-flow: column; grid-auto-columns: clamp(180px, 22vw, 250px); gap: 20px;
+    overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    scrollbar-width: thin; scrollbar-color: var(--rose) transparent;
+  }
+  .gallery li {
+    scroll-snap-align: start;
+    padding: 8px; border-radius: 30px;
+    background: linear-gradient(145deg, #3a2a52, #191530);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+    transition: transform 0.3s var(--ease);
+  }
+  .gallery li:hover { transform: translateY(-4px); }
+  .gallery img { border-radius: 23px; }
+
+  @media (max-width: 960px) {
+    .feature { grid-template-columns: 1fr; }
+    .fan { min-height: 400px; order: -1; width: 100%; max-width: 480px; justify-self: center; }
+    .highlights { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .diagrams { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .fan { min-height: 330px; }
+    .phone { width: 52%; }
+    .highlights { grid-template-columns: 1fr; }
+    .links .btn { width: 100%; }
+    .gallery { grid-auto-columns: 62%; }
+  }
+</style>

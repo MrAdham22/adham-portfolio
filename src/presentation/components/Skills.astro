@@ -1,0 +1,37 @@
+---
+import type { Portfolio } from '../../domain/models';
+import { UI } from '../i18n/ui';
+
+interface Props { portfolio: Portfolio }
+const { portfolio } = Astro.props;
+const t = UI[portfolio.locale];
+---
+<section class="section" id="skills" aria-labelledby="skills-title">
+  <div class="wrap">
+    <header class="section-head">
+      <span class="eyebrow">{t.skillsEyebrow}</span>
+      <h2 id="skills-title">{t.skillsTitle}</h2>
+    </header>
+    <ul class="grid">
+      {portfolio.skills.map((g, i) => (
+        <li class="card">
+          <span class="num">{String(i + 1).padStart(2, '0')}</span>
+          <h3>{g.title}</h3>
+          <ul class="chips">{g.skills.map((s) => <li class="chip" dir="ltr">{s}</li>)}</ul>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .grid > li { display: grid; gap: 14px; align-content: start; }
+  .num { font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent); }
+  h3 { font-size: var(--step-1); }
+  .chips { padding: 0; margin: 0; list-style: none; }
+  .card { transition: border-color 0.3s, transform 0.3s var(--ease); }
+  .card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+  @media (max-width: 960px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+</style>

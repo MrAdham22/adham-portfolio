@@ -1,0 +1,28 @@
+---
+import type { Portfolio } from '../../domain/models';
+import { UI } from '../i18n/ui';
+import Icon from './Icon.astro';
+
+interface Props { portfolio: Portfolio }
+const { portfolio } = Astro.props;
+const t = UI[portfolio.locale];
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="wrap row">
+    <p>© {year} {portfolio.profile.name}. {t.footer}</p>
+    <div class="links">
+      {portfolio.profile.links.filter((l) => l.kind === 'linkedin' || l.kind === 'github').map((l) => (
+        <a class="icon-btn" href={l.href} target="_blank" rel="noopener" aria-label={l.label}><Icon name={l.kind as 'linkedin' | 'github'} /></a>
+      ))}
+      <a class="icon-btn" href="#top" aria-label={t.backToTop}><Icon name="arrow" class="up" /></a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer { border-top: 1px solid var(--border); padding-block: 28px; margin-top: 40px; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+  p { color: var(--muted); font-size: 0.88rem; }
+  .links { display: flex; gap: 10px; }
+</style>

@@ -1,0 +1,64 @@
+# Development status
+
+## Where we are now (2026-11-29)
+
+The site is built and runs locally in English and Arabic, dark and light. Nothing is committed, pushed or deployed yet.
+
+### Verified (run in this session)
+
+- `npm run build`: passes (2 pages). Only ~4 KB gzipped JavaScript loads with the page; three.js (~135 KB gzipped) loads after idle.
+- `npm test`: 26 tests pass (content parity EN/AR, no phone number, use cases, assistant fallback and view-model, Worker validation, limiter, fallback order, HTTP status codes).
+- `npm run check`: 0 errors. `npx tsc -p worker`: 0 errors. `wrangler deploy --dry-run`: bundles.
+- Looked at in the browser at 1440×900, 768×1024 and 375×812; English and Arabic; dark and light; mobile menu; offline assistant answers; no console errors.
+- CV copy: phone number removed by real redaction (text no longer in the PDF).
+
+### Senior review pass (2026-11-29)
+
+Measured first, then fixed. Lighthouse, mobile, local production build (`astro preview`):
+
+| | Before | After (2 runs) |
+|---|---|---|
+| Performance | 50 | **100** |
+| Largest Contentful Paint | 5.8 s | 1.2 s |
+| Total Blocking Time | 2,940 ms | 0 ms |
+| Accessibility / Best practices / SEO | 100 / 100 / 100 | 100 / 100 / 100 |
+
+Desktop after: 100 in all four categories for `/` and `/ar/` (LCP 0.5 s / 0.6 s).
+
+Causes and fixes: the 3D scene built a reflection environment and physical-material shaders in one long task → three lights + standard material, startup split across frames, shaders compiled before the first frame, and the scene now starts on first interaction or ~3.5 s after load (checked: live 1.45 s after a pointer move; live after idle with no input). Headline faded in from opacity 0 → it only rises now. Render-blocking CSS → inlined. 600 px screenshots on phones → 300 px variants via `srcset`. Logo and language link names did not match visible text → fixed. Added `_headers` (CSP, cache), `robots.txt`, `sitemap.xml`, 404 page, CI workflow, typed env, `.nvmrc`, `npm run verify`.
+
+### Laptop and desktop pass (2026-11-29)
+
+Checked with real-size headless Chrome screenshots and measurements at 1024×768, 1280×720, 1366×768, 1440×900, 1536×864, 1920×1080 and 2560×1440.
+
+- 1280×720: the hero was too tall (facts row cut off, scroll cue on top of it). Fix: on screens 860 px tall or less, the name, intro and facts size by screen height too. Now the whole hero fits at every size above, with no sideways scroll.
+- 1920 and 2560 wide: content sat in a narrow 1200 px column. Fix: layout widens to 1360 px from 1600 px wide, and to 1560 px with slightly larger type from 2200 px wide.
+- Keyboard: the skip link is the first Tab stop; every control shows an orange focus ring.
+
+### Fixed during the build
+
+- Assistant panel and suggestions showed on load (`display` beat `hidden`): global `[hidden] { display: none !important }`.
+- Icon state classes were scoped and never applied: moved to global CSS.
+- Mobile menu was trapped inside the header (a `backdrop-filter` parent makes `position: fixed` relative to it): menu moved outside `<header>`.
+- Arabic tech strip slid off screen (RTL overflow goes left): RTL uses its own keyframes.
+- NixUra phone fan too large on tablets: capped width.
+
+### Unverified / not done
+
+- **AI Worker not deployed** (needs the owner's OK, a KV namespace and API keys). Until then the assistant answers offline.
+- Not tested on a real phone or in Safari/Firefox. Lighthouse numbers are from a local build, not the live URL. CI workflow written but not run (no GitHub repo yet). `_headers` only take effect on Cloudflare Pages (not checked live).
+- Certificate credential links missing (cards say "Credential on request").
+- No GitHub repository, no Cloudflare Pages project yet.
+
+## Next steps
+
+1. Owner: send certificate credential links or images.
+2. With the owner's OK: create the GitHub repo, push, connect Cloudflare Pages (build `npm run build`, output `dist`, Node 22.23+).
+3. With the owner's OK: deploy the Worker (README), set `PUBLIC_ASSISTANT_URL`, add the Pages URL to `ALLOWED_ORIGINS`.
+4. Run Lighthouse on the live URL; test on the owner's phone.
+5. Add the link to LinkedIn (Contact info website, Featured section, launch post).
+
+## Risks
+
+- Free AI tiers can rate-limit; the offline fallback covers it.
+- KV daily limits are approximate (eventual consistency); fine for abuse protection.

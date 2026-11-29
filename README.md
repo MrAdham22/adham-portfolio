@@ -1,0 +1,67 @@
+# Adham Elgendy · Portfolio
+
+Personal portfolio of Adham Elgendy, Android developer (Kotlin, Jetpack Compose, Kotlin Multiplatform), in English and Arabic.
+
+## Features (built)
+
+| Feature | Notes |
+|---|---|
+| 3D hero | A three.js phone cycling real NixUra screens inside a dawn-coloured particle orb; follows the pointer; static phone until it loads or if WebGL is off |
+| English / Arabic | `/` and `/ar/`, full right-to-left layout, Arabic font (IBM Plex Sans Arabic), `hreflang` links |
+| Dark / light theme | Dark default, follows the system the first time, choice saved; no flash on load |
+| NixUra case study | Story, six highlights, clean-architecture diagram, AI fallback-chain diagram, swipeable screen gallery |
+| More projects | Autimate (Best Capstone award), E-Commerce KMP, course apps, with GitHub links |
+| AI in my work | Four ways AI is used in Adham's work |
+| Skills, journey, certificates | Grouped skills, work/education timeline, certificates and awards |
+| Contact | Email (copy button), LinkedIn, GitHub, CV download (phone number removed) |
+| AI assistant | Chat that answers from the portfolio. Uses the Worker when `PUBLIC_ASSISTANT_URL` is set; otherwise (or if the AI is down or over the limit) answers offline from the content |
+| Share preview | Open Graph image `public/og.png` (1200×627) for LinkedIn, WhatsApp, X; JSON-LD `Person` |
+| Production basics | Security headers and cache rules (`public/_headers`), `robots.txt`, `sitemap.xml` with hreflang, bilingual 404 page |
+| Quality gate | GitHub Actions CI runs tests, type checks and the build on every push (`.github/workflows/ci.yml`) |
+| Speed | Lighthouse 100/100/100/100 on mobile and desktop (local production build, 2026-11-29) |
+
+**Planned / not done:** custom domain, credential links for certificates (waiting for the links), deployed Worker.
+
+## Stack
+
+Astro 7.4 (static output) · TypeScript · three.js 0.187 · plain CSS with design tokens · Fontsource fonts (Space Grotesk, Inter, JetBrains Mono, IBM Plex Sans Arabic) · Vitest 5 · Cloudflare Workers + Wrangler 4 (assistant) · Node ≥ 22.23.
+
+## Commands
+
+```bash
+npm install
+npm run dev            # http://localhost:4321
+npm run build          # static site in dist/
+npm test               # unit tests
+npm run check          # type check
+npm run verify         # everything CI runs: tests, type checks (site + Worker), build
+npx tsc -p worker      # type check the Worker
+node tools/optimize-images.mjs   # assets-src/*.png -> public/img/*.webp (portrait background removed)
+node tools/make-og.mjs           # rebuild public/og.png
+```
+
+AI assistant Worker (deploy only with the owner's OK):
+
+```bash
+cd worker
+npx wrangler kv namespace create LIMITS      # paste the id into wrangler.jsonc
+npx wrangler secret put GEMINI_API_KEY       # also GROQ_API_KEY, OPENROUTER_API_KEY (optional), LIMIT_SALT
+npx wrangler deploy
+```
+
+Then set `PUBLIC_ASSISTANT_URL=https://<worker>.workers.dev/chat` for the site build (Cloudflare Pages env var or `.env`).
+
+## Structure
+
+```
+src/
+  domain/         models, ports, use cases (pure TS)
+  data/           content (en, ar, shared), repository, assistant gateways
+  presentation/   components, i18n strings, scripts (header, hero 3D), assistant (MVVM), styles
+  layouts/ pages/ Astro shell and routes (/ and /ar/)
+worker/           AI assistant Worker (domain/, data/, index.ts)
+tests/            Vitest tests
+tools/            image and share-card generators
+assets-src/       source images (not shipped)
+public/           shipped images, CV, favicon, og.png
+```
