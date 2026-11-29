@@ -29,7 +29,7 @@ Causes and fixes: the 3D scene built a reflection environment and physical-mater
 
 ### Constellation background (2026-11-29)
 
-Owner picked option 2 from `demos/cursor-options.html`. Built as `scripts/constellation.ts` (renderer) and `scripts/constellationModel.ts` (math, 6 tests). Lighthouse desktop after: 100/100/100/100, TBT 0 ms. 36 tests pass. **Not yet seen moving in a visible browser by me** (the in-app pane was hidden, which pauses animations by design); the owner checks it in Chrome.
+Owner picked option 2 from `demos/cursor-options.html`. Built as `scripts/constellation.ts` (renderer) and `scripts/constellationModel.ts` (math, 6 tests). Lighthouse desktop after: 100/100/100/100, TBT 0 ms. 36 tests pass. First version was invisible: `body` had its own background, which paints over fixed layers at z-index -1 (this also hid the ambient grid since the start). Fixed by moving the page colour to `<html>` only; confirmed visible in a headless Chrome screenshot. 3D hero particles are now round (soft disc texture instead of square points).
 
 ### Owner feedback round 2 (2026-11-29)
 

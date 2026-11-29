@@ -87,6 +87,7 @@ html {
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: calc(var(--header-h) + 16px);
   background: var(--bg);
+  transition: background-color 0.4s var(--ease);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -100,11 +101,13 @@ body {
   font-size: var(--step-0);
   line-height: 1.6;
   color: var(--ink);
-  background: var(--bg);
+  /* No body background: it would paint over the fixed background layers (ambient glow,
+     constellation) that sit behind the content at z-index -1. The page colour lives on <html>. */
+  background: transparent;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  transition: background-color 0.4s var(--ease), color 0.4s var(--ease);
+  transition: color 0.4s var(--ease);
 }
 
 html[lang='ar'] body { line-height: 1.8; }

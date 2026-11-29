@@ -12,8 +12,8 @@
  */
 import { CONFIG, createParticles, linkStrength, particleCount, shiftParticles, stepParticles, type Particle } from './constellationModel';
 
-const DARK = { dots: ['#e8bcb9', '#f39f5a', '#ae445a'], line: '232, 188, 185', cursor: '243, 159, 90', dotAlpha: 0.75, lineAlpha: 0.22, cursorAlpha: 0.55 };
-const LIGHT = { dots: ['#ae445a', '#c9652f', '#862549'], line: '134, 37, 73', cursor: '185, 84, 45', dotAlpha: 0.55, lineAlpha: 0.16, cursorAlpha: 0.45 };
+const DARK = { dots: ['#e8bcb9', '#f39f5a', '#ae445a'], line: '232, 188, 185', cursor: '243, 159, 90', dotAlpha: 0.85, lineAlpha: 0.32, cursorAlpha: 0.7 };
+const LIGHT = { dots: ['#ae445a', '#c9652f', '#862549'], line: '134, 37, 73', cursor: '185, 84, 45', dotAlpha: 0.7, lineAlpha: 0.24, cursorAlpha: 0.6 };
 const BUCKETS = 4;
 const ACTIVE_MS = 1000 / 60 - 1;
 const RESTING_MS = 1000 / 30 - 1;
@@ -135,8 +135,8 @@ function run(): void {
       ctx.beginPath();
       for (const p of ps) {
         if (p.c !== c) continue;
-        ctx.moveTo(p.x + 1.7, p.y);
-        ctx.arc(p.x, p.y, 1.7, 0, Math.PI * 2);
+        ctx.moveTo(p.x + 2.1, p.y);
+        ctx.arc(p.x, p.y, 2.1, 0, Math.PI * 2);
       }
       ctx.fill();
     }

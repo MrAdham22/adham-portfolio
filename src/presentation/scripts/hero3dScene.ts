@@ -122,14 +122,15 @@ export async function createHeroScene(stage: HTMLElement): Promise<() => void> {
   const geo = new BufferGeometry();
   geo.setAttribute('position', new BufferAttribute(pos, 3));
   geo.setAttribute('color', new BufferAttribute(col, 3));
-  const dotMat = new PointsMaterial({ size: 0.05, vertexColors: true, transparent: true, opacity: 0.9, depthWrite: false, sizeAttenuation: true });
+  // Points are squares by default: a small soft-edged disc texture makes every particle round.
+  const dotMat = new PointsMaterial({ size: 0.075, map: discTexture(), alphaTest: 0.02, vertexColors: true, transparent: true, opacity: 0.95, depthWrite: false, sizeAttenuation: true });
   const orb = new Points(geo, dotMat);
   scene.add(orb);
 
   const applyTheme = () => {
     const light = document.documentElement.dataset.theme === 'light';
     dotMat.blending = light ? NormalBlending : AdditiveBlending;
-    dotMat.size = light ? 0.06 : 0.05;
+    dotMat.size = light ? 0.085 : 0.075;
     dotMat.opacity = light ? 0.75 : 0.9;
     dotMat.needsUpdate = true;
     bodyMat.color.set(light ? '#3b2a52' : '#2a1d3f');
@@ -262,6 +263,24 @@ function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: numbe
   ctx.arcTo(x, y + h, x, y, r);
   ctx.arcTo(x, y, x + w, y, r);
   ctx.closePath();
+}
+
+/** A 64px white disc with a soft edge, used as the shape of each particle. */
+function discTexture(): CanvasTexture {
+  const c = document.createElement('canvas');
+  c.width = c.height = 64;
+  const g = c.getContext('2d')!;
+  const grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  grad.addColorStop(0, 'rgba(255,255,255,1)');
+  grad.addColorStop(0.55, 'rgba(255,255,255,1)');
+  grad.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = grad;
+  g.beginPath();
+  g.arc(32, 32, 32, 0, Math.PI * 2);
+  g.fill();
+  const tex = new CanvasTexture(c);
+  tex.colorSpace = SRGBColorSpace;
+  return tex;
 }
 
 const nextFrame = () => new Promise<void>((r) => requestAnimationFrame(() => r()));
