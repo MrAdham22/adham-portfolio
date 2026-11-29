@@ -29,6 +29,8 @@ Causes and fixes: the 3D scene built a reflection environment and physical-mater
 
 ### Pinned screen gallery (2026-11-29)
 
+Round 2 (owner: 1.3x bigger, two more screens): heading moved into the row as its first card, the top bar slides away while the gallery is pinned, phones sized by full screen height. Measured: 375 px at 1440×900 (1.31x), 317 px at 1366×768 (1.3x), 323 px at 375×812 (1.27x, phone width limit); all fit fully on screen. 11 screens (added welcome and prayer detail). Images now start loading when the gallery is near (a phone showed blank for a moment before). Lighthouse mobile 99/100/100/100, CLS 0.
+
 "Inside the app" moved out of the case-study card into `ScreenGallery.astro`: full width, phones about 15% bigger (286 px at 1440×900, up to 360 px), 9 real screenshots (added quit detail, light theme, widgets). Scrolling down slides the row (`scripts/pinnedGallery.ts`, `pinnedProgress` in `domain/timeline.ts`, 3 tests). Checked at 1440×900 (starts at the left margin, ends exactly at the right margin) and 375×812 Arabic (slides right-to-left, no sideways overflow). Lighthouse mobile 100/100/100/100, CLS 0. 39 tests pass.
 
 ### Constellation background (2026-11-29)

@@ -44,6 +44,7 @@ export interface UiStrings {
     signedIn: string;
   };
   screensTitle: string;
+  screensHint: string;
   moreWorkTitle: string;
   aiEyebrow: string;
   aiTitle: string;
@@ -127,6 +128,7 @@ const en: UiStrings = {
     signedIn: 'Only with an account',
   },
   screensTitle: 'Inside the app',
+  screensHint: 'Keep scrolling to slide through the real screens.',
   moreWorkTitle: 'More projects',
   aiEyebrow: 'AI in my work',
   aiTitle: 'I use AI to ship, not to show off.',
@@ -210,6 +212,7 @@ const ar: UiStrings = {
     signedIn: 'مع الحساب فقط',
   },
   screensTitle: 'من داخل التطبيق',
+  screensHint: 'واصل التمرير لتشاهد الشاشات الحقيقية.',
   moreWorkTitle: 'مشاريع أخرى',
   aiEyebrow: 'الذكاء الاصطناعي في عملي',
   aiTitle: 'أستخدم الذكاء الاصطناعي لأُنجز، لا لأستعرض.',

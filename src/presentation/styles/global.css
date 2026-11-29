@@ -320,3 +320,7 @@ a.card:hover, .card.is-link:hover {
   opacity: 0; transition: opacity 1.2s var(--ease);
 }
 .constellation.is-on { opacity: 1; }
+
+/* The top bar steps aside while the "Inside the app" gallery is pinned (see scripts/pinnedGallery.ts). */
+.site-header { transition: transform 0.35s var(--ease), background-color 0.3s, border-color 0.3s; }
+.gallery-pinned .site-header { transform: translateY(-100%); }

@@ -33,8 +33,16 @@ export function initPinnedGallery(section: HTMLElement): void {
     const p = pinnedProgress(section.getBoundingClientRect().top, travel);
     const shift = (rtl ? 1 : -1) * p * travel;
     track.style.setProperty('--shift', `${shift.toFixed(1)}px`);
+    // While the gallery fills the screen, the top bar slides away to give the phones full height.
+    const box = section.getBoundingClientRect();
+    document.documentElement.classList.toggle('gallery-pinned', box.top <= 1 && box.bottom >= window.innerHeight - 1);
   };
   const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+
+  // The screens are lazy (they are far down the page), but once the gallery is near, load them all:
+  // they slide in by transform, which lazy loading can notice too late (a blank phone for a moment).
+  const loadAll = () => track.querySelectorAll<HTMLImageElement>('img[loading="lazy"]').forEach((img) => { img.loading = 'eager'; });
+  new IntersectionObserver(([e], obs) => { if (e.isIntersecting) { loadAll(); obs.disconnect(); } }, { rootMargin: '100% 0px' }).observe(section);
 
   const io = new IntersectionObserver(([e]) => {
     if (e.isIntersecting) {

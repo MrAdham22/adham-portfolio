@@ -12,9 +12,11 @@ const shot = (file: string, alt: string): Screenshot => ({ src: `/img/nixura/${f
 
 export const SHOTS = {
   en: [
+    shot('welcome', 'NixUra welcome screen: Let’s Nix the bad Aura'),
     shot('home', 'NixUra home screen with the momentum ring and today’s habits'),
     shot('quit', 'Quit habits with live streak counters'),
     shot('build', 'Good habits with streaks and quick logging'),
+    shot('prayer-detail', 'Prayer habit detail with streaks and a golden calendar'),
     shot('coach-chat', 'The AI coach answering in a chat'),
     shot('events', 'Event countdowns with reminders'),
     shot('quit-detail', 'A quit habit in detail with its recovery timeline'),
@@ -23,11 +25,13 @@ export const SHOTS = {
     shot('widgets', 'NixUra home-screen widgets on Android'),
   ],
   ar: [
+    shot('welcome', 'شاشة الترحيب في NixUra'),
     shot('home-ar', 'الشاشة الرئيسية لتطبيق NixUra بالعربية'),
     shot('quit-ar', 'عادات الإقلاع مع عدادات حية'),
     shot('coach-ar', 'المدرب الذكي بالعربية'),
     shot('home', 'الشاشة الرئيسية بالإنجليزية'),
     shot('build', 'العادات الجيدة مع السلاسل والتسجيل السريع'),
+    shot('prayer-detail', 'تفاصيل عادة الصلاة مع السلاسل وتقويم ذهبي'),
     shot('events', 'العد التنازلي للمناسبات مع التذكيرات'),
     shot('quit-detail', 'تفاصيل عادة إقلاع مع خط زمني للتعافي'),
     shot('home-light', 'الشاشة الرئيسية في الوضع الفاتح'),
