@@ -108,16 +108,23 @@ const facts = profile.stats.filter((s) => s.hero);
     justify-self: center;
     touch-action: pan-y;
   }
+  /* The canvas is 20% larger than the stage (the camera compensates, so the phone keeps its size),
+     and a radial mask fades its edges: the particle cloud always ends in a soft circle, never in
+     the canvas's square corners. */
   .stage :global(canvas) {
-    position: absolute; inset: 0; width: 100% !important; height: 100% !important;
+    position: absolute; inset: -10%; width: 120% !important; height: 120% !important;
     opacity: 0; transition: opacity 0.9s var(--ease);
+    -webkit-mask-image: radial-gradient(circle closest-side, #000 72%, transparent 100%);
+            mask-image: radial-gradient(circle closest-side, #000 72%, transparent 100%);
+    pointer-events: none;
   }
   .stage.is-live :global(canvas) { opacity: 1; }
+  /* A softer, smaller glow behind the phone (owner: less glow in the middle). */
   .orb {
-    position: absolute; inset: 12%;
+    position: absolute; inset: 22%;
     border-radius: 50%;
-    background: radial-gradient(circle at 50% 45%, rgb(243 159 90 / 0.55), rgb(174 68 90 / 0.35) 40%, rgb(69 25 82 / 0) 70%);
-    filter: blur(30px);
+    background: radial-gradient(circle at 50% 45%, rgb(243 159 90 / 0.22), rgb(174 68 90 / 0.14) 45%, rgb(69 25 82 / 0) 72%);
+    filter: blur(34px);
   }
   .fallback-phone {
     position: absolute; left: 50%; top: 50%;

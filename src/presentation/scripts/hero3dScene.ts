@@ -54,7 +54,9 @@ export async function createHeroScene(stage: HTMLElement): Promise<() => void> {
   scene.add(rim);
 
   const camera = new PerspectiveCamera(32, 1, 0.1, 100);
-  camera.position.set(0, 0, small ? 11.5 : 10.5);
+  // The canvas is 1.2x the stage (see Hero.astro), so the camera is 1.2x further: same phone size.
+  const CANVAS_SCALE = 1.2;
+  camera.position.set(0, 0, (small ? 11.5 : 10.5) * CANVAS_SCALE);
 
   // ---------- Phone ----------
   const phone = new Group();
@@ -178,7 +180,8 @@ export async function createHeroScene(stage: HTMLElement): Promise<() => void> {
   // ---------- Size ----------
   const resize = () => {
     rect = stage.getBoundingClientRect();
-    const { width, height } = rect;
+    const width = rect.width * CANVAS_SCALE;
+    const height = rect.height * CANVAS_SCALE;
     if (!width || !height) return;
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
