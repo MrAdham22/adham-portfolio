@@ -11,7 +11,7 @@
     { "binding": "LIMITS", "id": "2212197a2e934eee8a5a49779b2df087" }
   ],
   "vars": {
-    "ALLOWED_ORIGINS": "https://adham-elgendy.pages.dev,https://adham-elgendy.nixura-notion-worker.workers.dev,http://localhost:4321,http://localhost:4400",
+    "ALLOWED_ORIGINS": "https://adham-elgendy.pages.dev,http://localhost:4321,http://localhost:4400",
     "PROVIDER_ORDER": "gemini,groq,cloudflare,openrouter",
     "DAILY_LIMIT": "20",
     "GEMINI_MODEL": "gemini-flash-lite-latest",
