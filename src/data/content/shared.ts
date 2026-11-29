@@ -11,31 +11,35 @@ export const LINKS = {
 const shot = (file: string, alt: string): Screenshot => ({ src: `/img/nixura/${file}.webp`, alt });
 
 export const SHOTS = {
+  // Ordered like a visitor's path through the app: welcome, home, quit (list, details, milestones),
+  // build (list, prayer details), events, coach, then Arabic, light theme, widgets and settings.
   en: [
     shot('welcome', 'NixUra welcome screen: Let’s Nix the bad Aura'),
     shot('home', 'NixUra home screen with the momentum ring and today’s habits'),
     shot('quit', 'Quit habits with live streak counters'),
+    shot('quit-detail', 'A quit habit in detail: streaks, relapses and money saved'),
     shot('build', 'Good habits with streaks and quick logging'),
     shot('prayer-detail', 'Prayer habit detail with streaks and a golden calendar'),
-    shot('coach-chat', 'The AI coach answering in a chat'),
     shot('events', 'Event countdowns with reminders'),
-    shot('quit-detail', 'A quit habit in detail with its recovery timeline'),
+    shot('coach-chat', 'The AI coach answering in a chat'),
     shot('home-ar', 'NixUra home screen in Arabic, right to left'),
     shot('home-light', 'The home screen in the light theme'),
     shot('widgets', 'NixUra home-screen widgets on Android'),
+    shot('settings', 'Settings: account, calendars, theme, language and digits'),
   ],
   ar: [
     shot('welcome', 'شاشة الترحيب في NixUra'),
     shot('home-ar', 'الشاشة الرئيسية لتطبيق NixUra بالعربية'),
     shot('quit-ar', 'عادات الإقلاع مع عدادات حية'),
+    shot('quit-detail', 'تفاصيل عادة إقلاع: السلاسل والانتكاسات والمال الموفَّر'),
+    shot('build-ar', 'العادات الجيدة مع السلاسل والتسجيل السريع'),
+    shot('prayer-detail', 'تفاصيل عادة الصلاة مع السلاسل وتقويم ذهبي'),
+    shot('events-ar', 'العد التنازلي للمناسبات مع التذكيرات'),
     shot('coach-ar', 'المدرب الذكي بالعربية'),
     shot('home', 'الشاشة الرئيسية بالإنجليزية'),
-    shot('build', 'العادات الجيدة مع السلاسل والتسجيل السريع'),
-    shot('prayer-detail', 'تفاصيل عادة الصلاة مع السلاسل وتقويم ذهبي'),
-    shot('events', 'العد التنازلي للمناسبات مع التذكيرات'),
-    shot('quit-detail', 'تفاصيل عادة إقلاع مع خط زمني للتعافي'),
     shot('home-light', 'الشاشة الرئيسية في الوضع الفاتح'),
     shot('widgets', 'ودجات NixUra على شاشة أندرويد الرئيسية'),
+    shot('settings-ar', 'الإعدادات: الحساب والتقويمات والمظهر واللغة والأرقام'),
   ],
 } as const satisfies Record<string, Screenshot[]>;
 
