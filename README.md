@@ -42,6 +42,13 @@ node tools/optimize-images.mjs   # assets-src/*.png -> public/img/*.webp (portra
 node tools/make-og.mjs           # rebuild public/og.png
 ```
 
+**Live:** https://adham-elgendy.nixura-notion-worker.workers.dev (Cloudflare Workers static assets; the `@astrojs/cloudflare` adapter and the root `wrangler.jsonc` were added by `wrangler` on the first deploy, the site is still fully static).
+
+```bash
+npm run deploy             # build the site and deploy it
+npm run deploy:assistant   # deploy the AI Worker (worker/wrangler.jsonc)
+```
+
 AI assistant Worker (deploy only with the owner's OK):
 
 ```bash

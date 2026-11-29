@@ -1,5 +1,14 @@
 # Development status
 
+## Site live (2026-11-29)
+
+- **Live at https://adham-elgendy.nixura-notion-worker.workers.dev** (owner asked to make it live). `wrangler pages project create` did not create a classic Pages project: the current wrangler auto-configured the repo for Cloudflare Workers static assets (added `@astrojs/cloudflare`, root `wrangler.jsonc`, `public/.assetsignore`, scripts) and deployed it. Kept, with the worker name set to `adham-elgendy` so redeploys update the same site.
+- Site address switched to that URL everywhere (Astro `site`, canonical/Open Graph, sitemap, robots) and added to the AI Worker's `ALLOWED_ORIGINS`.
+- The build now leaves `.wrangler/deploy/config.json`, so the AI Worker deploys with `--config worker/wrangler.jsonc` (`npm run deploy:assistant`).
+- CSP `font-src` now allows `data:` (small font subsets are inlined by the build and were blocked).
+- **Checked live:** `/`, `/ar/`, CV, share image, sitemap 200, unknown page 404; security headers present; canonical and og:image point to the live URL; the chat answered in English (curl from the live origin) and in Arabic on the live `/ar/` page with real AI. No auto-deploy on push yet (would need a GitHub Action with a Cloudflare API token).
+- **Open:** the `nixura-notion-worker` part of the address comes from the account's workers.dev subdomain; a custom domain or a classic Pages project (`adham-elgendy.pages.dev`) would read better (owner to decide).
+
 ## AI assistant deployed (2026-11-29)
 
 - Worker `adham-portfolio-assistant` deployed with the owner's OK: `https://adham-portfolio-assistant.nixura-notion-worker.workers.dev/chat`. KV namespace `LIMITS` created (id in `worker/wrangler.jsonc`, not secret). Allowed origins: `adham-elgendy.pages.dev`, `localhost:4321`, `localhost:4400`.

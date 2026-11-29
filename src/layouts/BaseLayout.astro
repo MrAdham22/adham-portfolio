@@ -12,7 +12,7 @@ import { UI } from '../presentation/i18n/ui';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = UI[locale];
-const site = Astro.site ?? new URL('https://adham-elgendy.pages.dev');
+const site = Astro.site ?? new URL('https://adham-elgendy.nixura-notion-worker.workers.dev');
 const canonical = new URL(locale === 'ar' ? '/ar/' : '/', site).href;
 const ogImage = new URL('/og.png', site).href;
 ---
