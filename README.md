@@ -6,7 +6,7 @@ Personal portfolio of Adham Elgendy, Android developer (Kotlin, Jetpack Compose,
 
 | Feature | Notes |
 |---|---|
-| 3D hero | A three.js phone cycling real NixUra screens inside a dawn-coloured particle cloud that never crosses the phone; follows the pointer; three highlight tags (AI coach + voice notes, 850+ unit tests, Android + iOS one codebase); static phone until it loads or if WebGL is off |
+| 3D hero | A three.js phone cycling real NixUra screens inside a dawn-coloured particle cloud that never crosses the phone; follows the pointer; three highlight tags (AI coach + voice notes, 1,000+ unit tests, Android + iOS one codebase); static phone until it loads or if WebGL is off |
 | English / Arabic | `/` and `/ar/`, full right-to-left layout, Arabic font (IBM Plex Sans Arabic), `hreflang` links |
 | Dark / light theme | Dark default, follows the system the first time, choice saved; no flash on load |
 | NixUra case study | Story, six highlights, clean-architecture diagram, AI fallback-chain diagram, live data-flow diagram (tap → ViewModel → Repository → Room, Flow back to the screen, Room ⇄ SyncEngine ⇄ Firestore) |

@@ -1,5 +1,11 @@
 # Development status
 
+## NixUra screenshots refreshed (2026-12-14)
+
+- All 21 NixUra screens in `assets-src/nixura/` replaced with NixUra's newest set (`docs/screenshots/` on NixUra master, taken 2026-12-13 on version 1.3; welcome and widgets are still the November pictures there). WebP files rebuilt with `node tools/optimize-images.mjs`; the portrait output was left unchanged. Same screens, same order, same sizes.
+- Unit-test count changed from 850+ to 1,000+ (owner's figure, 2026-12-14) in the stats row, hero tag and NixUra highlight, English and Arabic.
+- Checked: 40 tests pass, `astro check` 0 errors, build passes, built pages carry the new count and images. Not looked at in a browser (none available in this session).
+
 ## Moved to adham-elgendy.pages.dev (2026-11-29)
 
 - Owner chose `adham-elgendy.pages.dev` (the workers.dev address carried the account name `nixura-notion-worker`). Current wrangler delegates Pages commands to Workers; the classic Pages project was created once with `wrangler pages project create --force` (only needed that one time), and the site is deployed with `wrangler pages deploy` (`npm run deploy`).
