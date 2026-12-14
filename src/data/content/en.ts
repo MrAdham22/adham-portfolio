@@ -16,12 +16,12 @@ export const en: Portfolio = {
     ],
     photo: { src: '/img/me/adham.webp', alt: 'Portrait of Adham Elgendy' },
     stats: [
-      { value: '850+', label: 'unit tests in NixUra' },
+      { value: '1,000+', label: 'unit tests in NixUra' },
       { value: '15', label: 'screens, English and Arabic', hero: true },
       { value: '7', label: 'AI services the coach can fall back across', hero: true },
       { value: '3+', label: 'years working with customers', hero: true },
     ],
-    heroTags: ['AI coach + voice notes', '850+ unit tests', 'Android + iOS, one codebase'],
+    heroTags: ['AI coach + voice notes', '1,000+ unit tests', 'Android + iOS, one codebase'],
     links: [
       { kind: 'email', label: 'Email', href: LINKS.email, display: 'adhamelgendydev@gmail.com' },
       { kind: 'linkedin', label: 'LinkedIn', href: LINKS.linkedin, display: 'linkedin.com/in/adham-elgendy' },
@@ -55,7 +55,7 @@ export const en: Portfolio = {
         { title: 'AI coach that never goes dark', body: 'Chat and voice notes go through a Cloudflare Worker that tries Gemini, Groq and other services in order, then falls back to an offline coach.' },
         { title: 'Arabic as a first language', body: 'Full right-to-left layouts, Arabic plural forms, Arabic digits and a separate Arabic habit catalog, with checks that every string is translated.' },
         { title: 'Sync, imports and widgets', body: 'Firebase sign-in with Firestore sync, Google Calendar and Notion import over OAuth, and three home-screen widgets.' },
-        { title: 'Tested where it matters', body: '850+ unit tests cover streaks, day math, the coach, reminders and scores.' },
+        { title: 'Tested where it matters', body: '1,000+ unit tests cover streaks, day math, the coach, reminders and scores.' },
       ],
       links: [{ label: 'Source on GitHub', href: 'https://github.com/MrAdham22/NixUra_App' }],
       screenshots: SHOTS.en,
